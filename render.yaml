@@ -1,6 +1,8 @@
 # One-click deploy on Render (free plan): New -> Blueprint -> select this repo.
 services:
   - type: web
+    # The service keeps its original name so the live URL (sleigh-says.onrender.com)
+    # doesn't change; renaming it here would make Render create a second service.
     name: sleigh-says
     runtime: node
     plan: free

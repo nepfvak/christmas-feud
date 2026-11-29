@@ -7,9 +7,9 @@ export const TEAM_COLORS = ["var(--team0)", "var(--team1)"] as const;
 
 export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
-    <div className={`logo logo-${size}`} aria-label="Sleigh Says!">
-      <span className="logo-sleigh">Sleigh</span>
-      <span className="logo-says">Says!</span>
+    <div className={`logo logo-${size}`} aria-label="Holiday Feud!">
+      <span className="logo-word1">Holiday</span>
+      <span className="logo-word2">Feud!</span>
     </div>
   );
 }

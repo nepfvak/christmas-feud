@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sleigh Says! — "Midnight Cabin" theme
+   Holiday Feud! — "Midnight Cabin" theme
    Evergreen night, candlelight gold, cranberry gift-wrap, fresh-snow cream.
    ========================================================================== */
 :root {
@@ -115,8 +115,8 @@ kbd {
 
 /* ---------- logo ---------- */
 .logo { display: inline-flex; align-items: baseline; gap: 0.18em; font-family: var(--font-display); font-weight: 700; line-height: 0.9; }
-.logo-sleigh { color: var(--cream); text-shadow: 0 3px 0 var(--cran-deep), 0 6px 18px rgba(0, 0, 0, 0.5); }
-.logo-says {
+.logo-word1 { color: var(--cream); text-shadow: 0 3px 0 var(--cran-deep), 0 6px 18px rgba(0, 0, 0, 0.5); }
+.logo-word2 {
   color: var(--gold);
   transform: rotate(-6deg) translateY(-0.04em);
   display: inline-block;

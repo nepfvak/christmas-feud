@@ -1,5 +1,5 @@
 /**
- * Sleigh Says! game server.
+ * Holiday Feud! game server.
  *  - serves the built web client (dist/) in production
  *  - runs every room in memory (no database needed -> free hosting)
  *  - Socket.IO for realtime play; it falls back to HTTP long-polling on
@@ -195,7 +195,7 @@ setInterval(() => {
 }, 60 * 1000).unref();
 
 http.listen(PORT, "0.0.0.0", () => {
-  console.log(`\n🎄 Sleigh Says! server running on http://localhost:${PORT}`);
+  console.log(`\n🎄 Holiday Feud! server running on http://localhost:${PORT}`);
   for (const u of lanUrls(PORT)) console.log(`   on your network: ${u}`);
   if (!existsSync(DIST)) console.log("   (dev mode: open the Vite URL, usually http://localhost:5173)");
 });

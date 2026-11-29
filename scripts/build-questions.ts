@@ -36,7 +36,7 @@ const HOLIDAY_WEIGHT = Number(process.env.HOLIDAY_WEIGHT ?? 0.55);
 /** the top TOP_K answers share TOP_SHARE of the 100 "people"; the tail shares the rest */
 const TOP_K = 8;
 const TOP_SHARE = 92;
-const UA = "SleighSaysQuestionBuilder/1.0 (educational holiday game; non-commercial)";
+const UA = "HolidayFeudQuestionBuilder/1.0 (educational holiday game; non-commercial)";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CACHE_DIR = path.join(ROOT, ".cache");
 const FRESH = process.argv.includes("--fresh");

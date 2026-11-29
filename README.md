@@ -1,4 +1,4 @@
-# 🎄 Sleigh Says!
+# 🎄 Holiday Feud!
 
 **▶ Play now: https://sleigh-says.onrender.com** (open `/host` on the big screen)
 

@@ -150,18 +150,6 @@ export const sfx = {
   },
 };
 
-/** Optional host voice for reading questions aloud. */
-export function speak(text: string) {
-  if (muted || typeof speechSynthesis === "undefined" || !text) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = 1;
-    u.pitch = 1.05;
-    speechSynthesis.speak(u);
-  } catch {}
-}
-
 export function vibrate(pattern: number | number[]) {
   try {
     navigator.vibrate?.(pattern);

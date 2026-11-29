@@ -1,9 +1,9 @@
 {
-  "name": "sleigh-says",
+  "name": "holiday-feud",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Sleigh Says! A multiplayer holiday survey game show for the browser.",
+  "description": "Holiday Feud! A multiplayer holiday survey game show for the browser.",
   "scripts": {
     "dev": "concurrently -k -n server,client -c green,cyan \"tsx watch server/index.ts\" \"vite\"",
     "build": "vite build",

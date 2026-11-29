@@ -81,7 +81,7 @@ function useHostSounds(snap: GameSnapshot | null, voice: boolean) {
   useEffect(() => {
     const r = snap?.round;
     // voice lines respect the host's Voice toggle; music stingers always play
-    const v = (id: VoiceId, tts = false): Step[] => (voice ? [{ voice: id, tts }] : []);
+    const v = (id: VoiceId): Step[] => (voice ? [{ voice: id }] : []);
     for (const e of takeNewEvents(snap, seen)) {
       switch (e.type) {
         case "reveal":
@@ -107,23 +107,23 @@ function useHostSounds(snap: GameSnapshot | null, voice: boolean) {
         case "roundStart":
           // the round call-out runs during the 3s intro card; "Face-off!" + the question queue up behind it
           if (!voice) announce([{ sfx: "theme" }], { interrupt: true });
-          else if (r?.suddenDeath) announce(v("suddenDeath", true), { interrupt: true });
+          else if (r?.suddenDeath) announce(v("suddenDeath"), { interrupt: true });
           else if (r?.number === 1) announce([...v("welcome"), ...v("round1")], { interrupt: true });
           else if (r) announce(v(`round${Math.min(r.number, 4)}` as VoiceId), { interrupt: true });
           break;
         case "stealStart":
           // the 3rd lump of coal arrives in the same update as the steal
           playSfx("strike");
-          announce([...v("coal"), ...v("steal", true)]);
+          announce([...v("coal"), ...v("steal")]);
           break;
         case "roundWin": if (e.team != null) announce([{ sfx: "fanfare" }]); break;
-        case "gameWin": announce([...v("winner", true), { sfx: "fanfare" }, { sfx: "theme" }], { interrupt: true }); break;
-        case "fmWin": announce([...v("sprintWin", true), { sfx: "fanfare" }], { interrupt: true }); break;
+        case "gameWin": announce([...v("winner"), { sfx: "fanfare" }, { sfx: "theme" }], { interrupt: true }); break;
+        case "fmWin": announce([...v("sprintWin"), { sfx: "fanfare" }], { interrupt: true }); break;
         case "fmLose": announce([{ sfx: "sad" }], { interrupt: true }); break;
         case "fmZero": playSfx("zero"); break;
         case "fmStart":
           playSfx("yourTurn");
-          if (!e.playerId) announce(v("sprint", true), { interrupt: true }); // the intro, not each player's turn
+          if (!e.playerId) announce(v("sprint"), { interrupt: true }); // the intro, not each player's turn
           break;
       }
     }
@@ -134,12 +134,12 @@ function useHostSounds(snap: GameSnapshot | null, voice: boolean) {
     if (voice && snap?.phase === "fmReveal") announce([{ voice: "sleighSays" }], { interrupt: true });
   }, [snap?.phase, snap?.fm?.turn]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // "Face-off!" then read each new question aloud once (queued after the round call-out)
+  // "Face-off!" once per new question (queued after the round call-out)
   useEffect(() => {
     const q = snap?.round?.question;
     if (!voice || snap?.phase !== "faceoff" || !q || lastSpoken.current === q) return;
     lastSpoken.current = q;
-    announce([{ voice: "faceoff" }, { speak: q.replace(/\.$/, "") }]);
+    announce([{ voice: "faceoff" }]);
   }, [snap?.phase, snap?.round?.question, voice]);
 
   // countdown ticks for the last five seconds

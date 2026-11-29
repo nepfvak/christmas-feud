@@ -2,8 +2,8 @@
  * Recorded clips with automatic fallback.
  *
  * Drop an MP3 at public/audio/voice/<id>.mp3 or public/audio/sfx/<id>.mp3 and it is
- * used automatically. Anything missing falls back to the synthesized sound in
- * audio.ts (sfx) or the browser's text-to-speech (voice), so the game always works.
+ * used automatically. A missing sound effect falls back to the synthesized version in
+ * audio.ts; a missing voice line is simply skipped (no robotic browser text-to-speech).
  *
  * Voice clips were generated with Scenario (ElevenLabs v4, "Brian" voice).
  * Prompts for the missing ones are the strings below - regenerate with the same
@@ -12,7 +12,7 @@
 import { isMuted, sfx } from "./audio";
 
 export const VOICE_LINES = {
-  welcome: "Welcome to Sleigh Says!",
+  welcome: "Welcome to Holiday Feud!",
   faceoff: "Face-off!",
   playOrPass: "Play... or pass?",
   goodAnswer: "Good answer!",
@@ -107,7 +107,7 @@ export function playSfx(id: SfxId) {
 // Voice lines and long stingers (theme 5s, fanfare 4s) play one after another so
 // nothing talks over anything else. Each step waits for its clip to really end.
 
-export type Step = { voice: VoiceId; tts?: boolean } | { sfx: SfxId } | { speak: string };
+export type Step = { voice: VoiceId } | { sfx: SfxId };
 
 /** rough lengths of the synth fallbacks, used when no recording exists */
 const SYNTH_MS: Partial<Record<SfxId, number>> = { theme: 2500, fanfare: 1900, sad: 1800 };
@@ -116,38 +116,18 @@ let queue: Step[] = [];
 let running = false;
 let current: HTMLAudioElement | null = null;
 
-function speakAndWait(text: string): Promise<void> {
-  return new Promise((resolve) => {
-    if (typeof speechSynthesis === "undefined") return resolve();
-    const u = new SpeechSynthesisUtterance(text);
-    u.rate = 1;
-    u.pitch = 1.05;
-    const safety = setTimeout(resolve, 12000);
-    u.onend = u.onerror = () => {
-      clearTimeout(safety);
-      resolve();
-    };
-    speechSynthesis.speak(u);
-  });
-}
-
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 async function playStep(step: Step): Promise<void> {
   if (isMuted()) return;
   if ("voice" in step) {
     const p = playFile(`/audio/voice/${step.voice}.mp3`, 1, true);
-    if (p) return p;
-    if (step.tts) return speakAndWait(VOICE_LINES[step.voice]);
-    return;
+    return p ?? undefined;
   }
-  if ("sfx" in step) {
-    const p = playFile(`/audio/sfx/${step.sfx}.mp3`, 0.8, true);
-    if (p) return p;
-    sfx[step.sfx]();
-    return sleep(SYNTH_MS[step.sfx] ?? 700);
-  }
-  return speakAndWait(step.speak);
+  const p = playFile(`/audio/sfx/${step.sfx}.mp3`, 0.8, true);
+  if (p) return p;
+  sfx[step.sfx]();
+  return sleep(SYNTH_MS[step.sfx] ?? 700);
 }
 
 async function run() {
@@ -170,15 +150,12 @@ export function announce(steps: Step[], opts: { interrupt?: boolean; ifIdle?: bo
   if (opts.interrupt) {
     queue = [];
     current?.pause();
-    try {
-      speechSynthesis.cancel();
-    } catch {}
   }
   queue.push(...steps);
   if (!running) run();
 }
 
 /** One announcer line, queued so it never overlaps another (kept for convenience). */
-export function playVoice(id: VoiceId, opts: { tts?: boolean; ifIdle?: boolean } = {}) {
-  announce([{ voice: id, tts: opts.tts }], { ifIdle: opts.ifIdle });
+export function playVoice(id: VoiceId, opts: { ifIdle?: boolean } = {}) {
+  announce([{ voice: id }], { ifIdle: opts.ifIdle });
 }
