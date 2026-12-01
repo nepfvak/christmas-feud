@@ -1,0 +1,11 @@
+Background music (Pixabay Content License - free to use, no attribution required;
+credited here as thanks). Neither track is "Content ID Registered" on Pixabay, so
+recordings of the event posted online should not get copyright claims.
+
+lobby.m4a  "Lofi Christmas" by ZephiraMusic
+           https://pixabay.com/music/lofi-lofi-christmas-613825/
+game.m4a   "Snowy Window Lofi" by Turning_Pages
+           https://pixabay.com/music/lofi-snowy-window-lofi-455028/
+
+Re-encoded from the original MP3s to 128 kbps AAC to keep page loads light.
+License: https://pixabay.com/service/license-summary/

@@ -4,6 +4,7 @@ import type { CreateResult, GameSnapshot, HostAction, HostSecret, PublicPlayer, 
 import { emitAck, hostSession, resetGameState, serverNow, socket, takeNewEvents, useGame } from "../socket";
 import { isMuted, setMuted, unlockAudio } from "../audio";
 import { announce, playSfx, preloadClips, type Step, type VoiceId } from "../clips";
+import { isMusicEnabled, playMusic, setMusicEnabled, syncMusicMute } from "../music";
 import { Avatar } from "../components/Avatar";
 import { Board, Confetti, Logo, PlayerChip, Snow, StrikeFlash, StrikeRow, TimerRing, secondsLeft } from "../components/ui";
 
@@ -155,6 +156,15 @@ function useHostSounds(snap: GameSnapshot | null, voice: boolean) {
   }, [snap?.timer?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
+/** Cozy lofi in the lobby and between games, a softer bed under the board during play. */
+function useHostMusic(phase: GameSnapshot["phase"] | undefined) {
+  useEffect(() => {
+    if (!phase) return;
+    playMusic(phase === "lobby" || phase === "gameOver" || phase === "fmEnd" ? "lobby" : "game");
+  }, [phase]);
+  useEffect(() => () => playMusic(null), []);
+}
+
 // ---------------------------------------------------------------- main
 
 export function Host() {
@@ -162,7 +172,9 @@ export function Host() {
   const { snap, secret, connected } = useGame();
   const [voice, setVoice] = useState(voicePref);
   const [muted, setMutedState] = useState(isMuted());
+  const [music, setMusic] = useState(isMusicEnabled);
   useHostSounds(snap, voice && !muted);
+  useHostMusic(snap?.phase);
   const join = useJoinUrl(snap?.code);
 
   useEffect(() => {
@@ -176,6 +188,7 @@ export function Host() {
       else if (e.key.toLowerCase() === "m") {
         setMuted(!isMuted());
         setMutedState(isMuted());
+        syncMusicMute();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -210,15 +223,21 @@ export function Host() {
         secret={secret}
         joinBase={join.base}
         voice={voice}
+        music={music}
         muted={muted}
         onVoice={() => {
           const v = !voice;
           setVoice(v);
           try { localStorage.setItem("ss-voice", v ? "1" : "0"); } catch {}
         }}
+        onMusic={() => {
+          setMusicEnabled(!music);
+          setMusic(!music);
+        }}
         onMute={() => {
           setMuted(!muted);
           setMutedState(!muted);
+          syncMusicMute();
         }}
       />
       {!connected && <div className="conn-banner">Reconnecting…</div>}
@@ -648,8 +667,8 @@ function nextLabel(snap: GameSnapshot): string | null {
   }
 }
 
-function HostDock({ snap, secret, joinBase, voice, muted, onVoice, onMute }: {
-  snap: GameSnapshot; secret: HostSecret | null; joinBase: string; voice: boolean; muted: boolean; onVoice: () => void; onMute: () => void;
+function HostDock({ snap, secret, joinBase, voice, music, muted, onVoice, onMusic, onMute }: {
+  snap: GameSnapshot; secret: HostSecret | null; joinBase: string; voice: boolean; music: boolean; muted: boolean; onVoice: () => void; onMusic: () => void; onMute: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [remote, setRemote] = useState(false);
@@ -660,6 +679,7 @@ function HostDock({ snap, secret, joinBase, voice, muted, onVoice, onMute }: {
     return (
       <div className="dock">
         <button className="icon-btn" onClick={onMute} aria-label={muted ? "Unmute" : "Mute"}>{muted ? "🔇" : "🔊"}</button>
+        <button className={`icon-btn ${music ? "" : "off"}`} onClick={onMusic} aria-label={music ? "Turn music off" : "Turn music on"} aria-pressed={music} title={music ? "Music on" : "Music off"}>🎵</button>
         <button className="icon-btn" onClick={toggleFullscreen} aria-label="Fullscreen">⛶</button>
         <button className="icon-btn" onClick={() => setRemote(true)} aria-label="Host remote">📱</button>
         {remote && <RemoteModal code={snap.code} base={joinBase} onClose={() => setRemote(false)} />}
@@ -699,6 +719,7 @@ function HostDock({ snap, secret, joinBase, voice, muted, onVoice, onMute }: {
           </div>
           <div className="dock-row">
             <button onClick={onVoice}>{voice ? "🗣 Voice on" : "🤐 Voice off"}</button>
+            <button onClick={onMusic}>{music ? "🎵 Music on" : "🎵 Music off"}</button>
             <button onClick={() => confirm("Close this room and make a brand new one? Players will need the new code.") && newRoom()}>✨ New room</button>
           </div>
           <p className="muted small">Shortcuts: Space = next · F = fullscreen · M = mute</p>

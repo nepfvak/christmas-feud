@@ -10,6 +10,7 @@
  * voice/seed settings: stability 0.35, seed 7, mp3_44100_128.
  */
 import { isMuted, sfx } from "./audio";
+import { duckMusic } from "./music";
 
 export const VOICE_LINES = {
   welcome: "Welcome to Holiday Feud!",
@@ -132,11 +133,13 @@ async function playStep(step: Step): Promise<void> {
 
 async function run() {
   running = true;
+  duckMusic(true); // background music dips while the announcer talks
   while (queue.length) {
     await playStep(queue.shift()!);
     if (queue.length) await sleep(150);
   }
   running = false;
+  duckMusic(false);
 }
 
 /**
