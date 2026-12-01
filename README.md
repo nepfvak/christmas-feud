@@ -6,7 +6,7 @@ A multiplayer, in-browser **holiday survey game show** for classrooms and school
 One laptop drives the big screen (projector/TV); everyone else plays on their phone, Kahoot-style.
 
 - **Join by room code or QR**, or pick from **"Games on your network"** on the home page
-- **Custom names + avatars**: 8 characters (snowman, reindeer, elf, penguin…), 8 colors, hats, extras, faces
+- **Custom names + avatars**: Kahoot-style creator with winter hats (including a Santa hat), hair, skin tones, faces, glasses, outfits and colors, drawn free in the browser with [DiceBear](https://www.dicebear.com/)
 - **The classic survey-show format** (see [How a game works](#how-a-game-works))
 - **Real data**: answers are ranked by how common they are in everyday English (Datamuse) × how much they spike at the holidays (Wikipedia)
 - **Smart answer judging**: typos, plurals, nicknames and alternate titles are accepted ("rudolf", "egg nog", "national lampoons")
@@ -151,5 +151,5 @@ data/          question-bank.ts (curated) → questions.json (generated from pub
 scripts/       build-questions.ts (data pipeline), bots.ts (rehearsal bots)
 ```
 
-Credits: stage backdrop generated with Scenario (GPT Image). Fonts: Fredoka & Nunito (SIL Open Font License).
+Credits: stage backdrop generated with Scenario (GPT Image). Avatars: "Avataaars" by [Pablo Stanley](https://avataaars.com/) (free for personal and commercial use), rendered with [DiceBear](https://www.dicebear.com/) (MIT). Fonts: Fredoka & Nunito (SIL Open Font License).
 This is an original game. It uses the familiar survey-show *format*, with its own name, art, sound and branding.

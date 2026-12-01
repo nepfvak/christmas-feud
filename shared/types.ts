@@ -2,12 +2,16 @@
 
 export type TeamId = 0 | 1;
 
+/** Indexes into the option lists in shared/avatar.ts. */
 export interface AvatarConfig {
-  base: number; // index into AVATAR_BASES
-  color: number; // index into AVATAR_COLORS
-  hat: number; // index into AVATAR_HATS
-  accessory: number; // index into AVATAR_ACCESSORIES
-  face: number; // index into AVATAR_FACES
+  hair: number;
+  hairColor: number;
+  skin: number;
+  hat: number;
+  glasses: number;
+  face: number;
+  outfit: number;
+  color: number;
 }
 
 export interface PublicPlayer {

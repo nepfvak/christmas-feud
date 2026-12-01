@@ -622,6 +622,7 @@ button.chip:hover svg { transform: translateY(-3px) rotate(-3deg); }
 .avatar-rows { display: flex; flex-direction: column; gap: 8px; }
 .avatar-row { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; background: rgba(255, 248, 239, 0.06); border-radius: 14px; }
 .avatar-row-text { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.avatar-row.dimmed { opacity: 0.5; }
 .avatar-row-label { font-size: 0.75rem; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
 .avatar-row-value { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
 .arrow { height: 48px; border: 0; background: none; font-size: 1.8rem; color: var(--gold); border-radius: 14px; }

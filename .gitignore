@@ -6,3 +6,6 @@ dist
 
 # strike sound auditions (pick one, copy it to audio/sfx/strike.mp3)
 client/public/audio/candidates/
+
+# unused art kept for reference (3D avatars replaced by DiceBear)
+_archive/
