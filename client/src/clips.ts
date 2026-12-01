@@ -1,7 +1,7 @@
 /**
  * Recorded clips with automatic fallback.
  *
- * Drop an MP3 at public/audio/voice/<id>.mp3 or public/audio/sfx/<id>.mp3 and it is
+ * Drop an .m4a or .mp3 at public/audio/voice/<id> or public/audio/sfx/<id> and it is
  * used automatically. A missing sound effect falls back to the synthesized version in
  * audio.ts; a missing voice line is simply skipped (no robotic browser text-to-speech).
  *
@@ -56,24 +56,29 @@ async function probe(url: string): Promise<boolean> {
 export async function preloadClips(only?: { sfx?: SfxId[]; voice?: VoiceId[] }) {
   const voiceIds = only ? (only.voice ?? []) : (Object.keys(VOICE_LINES) as VoiceId[]);
   const sfxIds = only ? (only.sfx ?? []) : (Object.keys(sfx) as SfxId[]);
-  const urls = [...voiceIds.map((id) => `/audio/voice/${id}.mp3`), ...sfxIds.map((id) => `/audio/sfx/${id}.mp3`)];
+  const keys = [...voiceIds.map((id) => `voice/${id}`), ...sfxIds.map((id) => `sfx/${id}`)];
   await Promise.all(
-    urls.map(async (url) => {
-      const ok = await probe(url);
-      available.set(url, ok);
-      if (ok) {
-        const a = new Audio(url);
-        a.preload = "auto";
-        audioCache.set(url, a);
+    keys.map(async (key) => {
+      // prefer .m4a (smaller, used by the lofi effects), fall back to .mp3
+      for (const ext of ["m4a", "mp3"]) {
+        const url = `/audio/${key}.${ext}`;
+        if (await probe(url)) {
+          available.set(key, true);
+          const a = new Audio(url);
+          a.preload = "auto";
+          audioCache.set(key, a);
+          return;
+        }
       }
+      available.set(key, false);
     }),
   );
 }
 
-/** Starts a clip and resolves when it finishes (or is stopped). Returns null if the clip isn't recorded. */
-function playFile(url: string, volume: number, track = false): Promise<void> | null {
-  if (!available.get(url)) return null;
-  const base = audioCache.get(url);
+/** Starts a clip ("sfx/buzz", "voice/welcome") and resolves when it ends or is stopped. Returns null if it isn't recorded. */
+function playFile(key: string, volume: number, track = false): Promise<void> | null {
+  if (!available.get(key)) return null;
+  const base = audioCache.get(key);
   if (!base) return null;
   // clone so overlapping plays (rapid reveals) don't cut each other off
   const a = base.cloneNode(true) as HTMLAudioElement;
@@ -95,13 +100,13 @@ function playFile(url: string, volume: number, track = false): Promise<void> | n
 }
 
 export function hasClip(id: VoiceId): boolean {
-  return !!available.get(`/audio/voice/${id}.mp3`);
+  return !!available.get(`voice/${id}`);
 }
 
 /** Quick sound effect, played immediately (it may overlap the announcer). Falls back to the synth. */
 export function playSfx(id: SfxId) {
   if (isMuted()) return;
-  if (!playFile(`/audio/sfx/${id}.mp3`, 0.8)) sfx[id]();
+  if (!playFile(`sfx/${id}`, 0.8)) sfx[id]();
 }
 
 // ---------------------------------------------------------------- announcer queue
@@ -122,10 +127,10 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 async function playStep(step: Step): Promise<void> {
   if (isMuted()) return;
   if ("voice" in step) {
-    const p = playFile(`/audio/voice/${step.voice}.mp3`, 1, true);
+    const p = playFile(`voice/${step.voice}`, 1, true);
     return p ?? undefined;
   }
-  const p = playFile(`/audio/sfx/${step.sfx}.mp3`, 0.8, true);
+  const p = playFile(`sfx/${step.sfx}`, 0.8, true);
   if (p) return p;
   sfx[step.sfx]();
   return sleep(SYNTH_MS[step.sfx] ?? 700);
