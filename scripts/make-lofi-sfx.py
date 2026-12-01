@@ -1,8 +1,9 @@
 """
-Synthesizes the mellow "lofi" versions of three game sounds (pure Python, no deps):
+Synthesizes the mellow "lofi" versions of four game sounds (pure Python, no deps):
   buzz   - buzz-in: a soft two-note kalimba "bloop" going up
   strike - wrong answer: a gentle low two-note "bwomp" going down
   reveal - correct answer: a warm electric-piano Dmaj7 roll with tremolo
+  tick   - countdown tick: a soft, muted wooden "tok"
 Each gets a warm low-pass, a little room reverb and faint vinyl crackle, then is
 encoded to AAC (.m4a) with macOS afconvert into client/public/audio/sfx/.
 
@@ -66,6 +67,19 @@ def soft_low(freq, dur, amp=1.0, tau=0.25, bend=0.04):
     return out
 
 
+def woodblock(freq, dur=0.3, amp=1.0):
+    """Muted wooden 'tok': a short body tone plus an inharmonic knock that dies fast."""
+    out = []
+    for i in range(int(dur * SR)):
+        t = i / SR
+        env = min(1.0, t / 0.002) * math.exp(-t / 0.045)
+        v = (math.sin(2 * math.pi * freq * t)
+             + 0.35 * math.exp(-t / 0.012) * math.sin(2 * math.pi * 2.31 * freq * t)
+             + 0.25 * math.exp(-t / 0.06) * math.sin(2 * math.pi * 0.5 * freq * t))
+        out.append(amp * env * v)
+    return out
+
+
 def thump(dur=0.18, amp=0.6):
     out = []
     for i in range(int(dur * SR)):
@@ -119,9 +133,9 @@ def crackle(n, level=0.006):
     return lowpass(out, 3500)
 
 
-def finish(buf, rms_target, cutoff):
+def finish(buf, rms_target, cutoff, wet=0.22, tail=0.6):
     buf = lowpass(buf, cutoff)
-    buf = reverb(buf)
+    buf = reverb(buf, wet, tail)
     cr = crackle(len(buf))
     buf = [x + c for x, c in zip(buf, cr)]
     # fade out the last 80 ms so nothing clicks
@@ -165,3 +179,8 @@ reveal = silence(1.3)
 for k, f in enumerate((587.33, 739.99, 880.0, 1108.73)):
     add(reveal, epiano(f, 1.2 - k * 0.08, 0.55), k * 0.055)
 write("reveal", finish(reveal, 0.045, 3000))
+
+# countdown tick: soft muted woodblock, short echo so five in a row don't smear
+tick = silence(0.25)
+add(tick, woodblock(740.0, 0.25, 0.9), 0.0)
+write("tick", finish(tick, 0.03, 2200, wet=0.15, tail=0.2))
