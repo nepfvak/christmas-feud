@@ -8,7 +8,7 @@ export const TEAM_COLORS = ["var(--team0)", "var(--team1)"] as const;
 export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   // The 3D logo art for big placements; the small header keeps crisp live text.
   if (size !== "sm") {
-    return <img className={`logo-img logo-img-${size}`} src="/ui/logo.webp" alt="Holiday Feud!" width={1200} height={597} draggable={false} />;
+    return <img className={`logo-img logo-img-${size}`} src="/ui/logo.webp?v=2" alt="Holiday Feud!" width={1200} height={582} draggable={false} />;
   }
   return (
     <div className={`logo logo-${size}`} aria-label="Holiday Feud!">
