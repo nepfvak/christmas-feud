@@ -238,7 +238,7 @@ function HostLobby({ snap, join }: { snap: GameSnapshot; join: ReturnType<typeof
   const ready = teams.every((t) => snap.players.some((p) => p.team === t && p.connected));
   return (
     <div className="lobby">
-      <section className="lobby-join panel">
+      <section className="lobby-join panel holly">
         <Logo size="lg" />
         <p className="lobby-tag">A holiday survey showdown</p>
         <div className="join-steps">
@@ -390,7 +390,7 @@ function GameScreen({ snap, code, joinDisplay }: { snap: GameSnapshot; code: str
       <main className="host-main">
         <TeamPanel snap={snap} team={0} />
         <section className="center">
-          <div className={`question-card ${snap.phase === "roundIntro" ? "hidden" : ""}`}>
+          <div className={`question-card holly holly-sm ${snap.phase === "roundIntro" ? "hidden" : ""}`}>
             <p>{r.question}</p>
           </div>
           <div className="bank-row">
@@ -415,7 +415,7 @@ function RoundIntro({ snap }: { snap: GameSnapshot }) {
   const r = snap.round!;
   return (
     <div className="overlay round-intro">
-      <div className="round-intro-card">
+      <div className="round-intro-card holly">
         <span className="eyebrow">{r.suddenDeath ? "Nobody reached " + snap.targetScore + "!" : "Get ready"}</span>
         <h1>{r.suddenDeath ? "Sudden Death" : `Round ${r.number}`}</h1>
         <p>
@@ -504,7 +504,8 @@ function GameOver({ snap }: { snap: GameSnapshot }) {
   return (
     <div className="center-screen">
       <Confetti active />
-      <div className="winner-card panel">
+      <div className="winner-card panel holly">
+        <img className="trophy" src="/ui/trophy.webp" alt="" width={442} height={460} />
         <span className="eyebrow">The sleigh says…</span>
         <h1 className={`team-${w}-text`}>{snap.teams[w].name} wins!</h1>
         <div className="final-scores">
@@ -540,7 +541,8 @@ function FastMoneyScreen({ snap, code }: { snap: GameSnapshot; code: string }) {
       </header>
 
       {snap.phase === "fmIntro" ? (
-        <div className="fm-intro panel">
+        <div className="fm-intro panel holly">
+          <img className="snowball" src="/ui/snowball.webp" alt="" width={300} height={251} />
           <h1>Snowball Sprint</h1>
           <p className="lede">Five quick survey questions. Player one gets <b>20 seconds</b>, player two gets <b>25</b> — and can't repeat an answer. Together, score <b className="gold">200 points</b> to win!</p>
           <div className="fm-pickers">
@@ -595,7 +597,8 @@ function FastMoneyScreen({ snap, code }: { snap: GameSnapshot; code: string }) {
       {snap.phase === "fmEnd" && (
         <div className="overlay">
           <Confetti active={!!fm.won} />
-          <div className="round-intro-card">
+          <div className="round-intro-card holly">
+            {fm.won && <img className="trophy" src="/ui/trophy.webp" alt="" width={442} height={460} />}
             <span className="eyebrow">{fm.total} points</span>
             <h1>{fm.won ? "You did it!" : "So close!"}</h1>
             <p>{fm.won ? `${snap.teams[fm.team].name} conquered the Snowball Sprint!` : `Needed ${fm.target}. What a game, everyone!`}</p>

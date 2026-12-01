@@ -6,6 +6,10 @@ import { Avatar } from "./Avatar";
 export const TEAM_COLORS = ["var(--team0)", "var(--team1)"] as const;
 
 export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
+  // The 3D logo art for big placements; the small header keeps crisp live text.
+  if (size !== "sm") {
+    return <img className={`logo-img logo-img-${size}`} src="/ui/logo.webp" alt="Holiday Feud!" width={1200} height={597} draggable={false} />;
+  }
   return (
     <div className={`logo logo-${size}`} aria-label="Holiday Feud!">
       <span className="logo-word1">Holiday</span>
@@ -112,16 +116,9 @@ export function Board({ slots, multiplier, compact }: { slots: BoardSlot[]; mult
 }
 
 /** Lumps of coal replace the classic big red X. */
+/** A lump of coal (the strike marker), 3D art in /ui/coal.webp. */
 export function Coal({ size = 64, dim }: { size?: number; dim?: boolean }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" className={`coal ${dim ? "dim" : ""}`} aria-hidden="true">
-      <path d="M10 38 L16 20 L30 12 L46 16 L56 30 L52 48 L36 56 L18 52 Z" fill="#23232a" />
-      <path d="M16 20 L30 12 L32 28 Z M46 16 L56 30 L40 30 Z M18 52 L24 38 L36 56 Z" fill="#3a3a44" />
-      <path d="M30 12 L46 16 L40 30 L32 28 Z" fill="#4b4b57" />
-      <path d="M24 38 L32 28 L40 30 L52 48 L36 56 Z" fill="#17171c" />
-      <circle cx="38" cy="22" r="2" fill="#9aa" opacity=".6" />
-    </svg>
-  );
+  return <img src="/ui/coal.webp" width={size} height={size} className={`coal ${dim ? "dim" : ""}`} alt="" draggable={false} />;
 }
 
 export function StrikeRow({ count, max = 3, size = 40 }: { count: number; max?: number; size?: number }) {
