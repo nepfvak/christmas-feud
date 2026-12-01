@@ -19,7 +19,6 @@ export const VOICE_LINES = {
   goodAnswer: "Good answer!",
   topAnswer: "That's the top answer!",
   sleighSays: "The sleigh says...",
-  coal: "Ooh... lump of coal!",
   steal: "Time to steal!",
   round1: "Round one!",
   round2: "Round two!",

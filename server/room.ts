@@ -18,7 +18,7 @@ import type {
   HostAction, HostSecret, Phase, PublicPlayer, RoundView, TeamId,
 } from "../shared/types";
 import { MAX_NAME } from "../shared/types";
-import { DATA_NOTE, QUESTIONS, shuffle, type Question } from "./questions";
+import { DATA_NOTE, QUESTIONS, dealVaried, shuffle, type Question } from "./questions";
 
 export const RULES = {
   rounds: [
@@ -90,6 +90,8 @@ interface FmEntry {
 }
 interface FastMoney {
   team: TeamId;
+  /** only one player on the winning team: they take both bonus turns themselves (same rules, still 200 to win) */
+  solo: boolean;
   players: [string, string];
   turn: 0 | 1;
   answers: [(FmEntry | null)[], (FmEntry | null)[]];
@@ -381,9 +383,10 @@ export class Room {
       this.used.clear();
       pool = shuffle(QUESTIONS);
     }
-    this.mainQuestions = pool.slice(0, RULES.rounds.length + 1);
-    this.fmQs = pool.slice(RULES.rounds.length + 1, need);
-    pool.slice(0, need).forEach((q) => this.used.add(q.id));
+    const dealt = dealVaried(pool, need);
+    this.mainQuestions = dealt.slice(0, RULES.rounds.length + 1);
+    this.fmQs = dealt.slice(RULES.rounds.length + 1, need);
+    dealt.forEach((q) => this.used.add(q.id));
     this.scores = [0, 0];
     this.winner = null;
     this.fm = null;
@@ -706,10 +709,12 @@ export class Room {
     const team = this.winner ?? 0;
     const m = this.teamMembers(team);
     if (!m.length || this.fmQs.length < RULES.fmQuestions) return this.toLobby();
+    const solo = m.length < 2;
     const p1 = m[0].id;
-    const p2 = (m[1] ?? m[0]).id;
+    const p2 = solo ? p1 : m[1].id;
     this.fm = {
       team,
+      solo,
       players: [p1, p2],
       turn: 0,
       answers: [Array(RULES.fmQuestions).fill(null), Array(RULES.fmQuestions).fill(null)],
@@ -728,8 +733,13 @@ export class Room {
   /** host may swap which teammates play the Snowball Sprint before it starts */
   setFmPlayers(p1: string, p2: string) {
     if (this.phase !== "fmIntro" || !this.fm) return;
-    const ok = (id: string) => this.players.get(id)?.team === this.fm!.team;
-    if (ok(p1) && ok(p2)) this.fm.players = [p1, p2];
+    const fm = this.fm;
+    const ok = (id: string) => this.players.get(id)?.team === fm.team;
+    if (!ok(p1) || !ok(p2)) return;
+    // the same person can only fill both slots when they're the team's only player
+    if (p1 === p2 && this.teamMembers(fm.team).length >= 2) return;
+    fm.players = [p1, p2];
+    fm.solo = p1 === p2;
     this.changed();
   }
 
@@ -742,7 +752,12 @@ export class Room {
     fm.readyUntil = Date.now() + RULES.ms.fmReady;
     this.phase = "fmPlay";
     this.emit("fmStart", { team: fm.team, playerId: fm.players[turn] });
-    this.setTimer(RULES.ms.fmReady + RULES.ms.fmTurn[turn], () => this.startFmReveal());
+    this.setTimer(RULES.ms.fmReady + this.fmTurnMs(), () => this.startFmReveal());
+  }
+
+  private fmTurnMs() {
+    const fm = this.fm!;
+    return RULES.ms.fmTurn[fm.turn];
   }
 
   private fmAnswer(playerId: string, text: string) {
@@ -863,8 +878,10 @@ export class Room {
     const view = (turn: 0 | 1) =>
       fm.answers[turn].map((e, i) => {
         const revealed = fm.revealed[turn][i];
-        // Player 1's answers are covered while player 2 is up (like the show)
-        const hide = this.phase === "fmPlay" && (fm.turn === 1 ? true : !revealed);
+        // Player 1's answers are covered while player 2 is up (like the show); a solo
+        // player taking their 2nd turn already knows their 1st answers, so those stay up
+        const coveredForP2 = fm.turn === 1 && !(fm.solo && turn === 0);
+        const hide = this.phase === "fmPlay" && (coveredForP2 ? true : !revealed);
         const showText = !hide && (revealed || this.phase === "fmEnd");
         const q = this.fmQs[i];
         return {
@@ -883,6 +900,8 @@ export class Room {
       cursor: fm.cursor,
       total: fm.total,
       target: RULES.fmTarget,
+      solo: fm.solo,
+      turnMs: this.fmTurnMs(),
       revealStep: fm.revealStep,
       won: fm.won,
     };

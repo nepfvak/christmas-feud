@@ -36,6 +36,16 @@ const HOLIDAY_WEIGHT = Number(process.env.HOLIDAY_WEIGHT ?? 0.55);
 /** the top TOP_K answers share TOP_SHARE of the 100 "people"; the tail shares the rest */
 const TOP_K = 8;
 const TOP_SHARE = 92;
+/**
+ * Raw web data alone makes odd boards for everyday questions ("Water" topping what kids
+ * leave out for Santa because the Water article is huge). Each question lists its
+ * candidates in the order a typical US student would say them, and that curated order
+ * is blended 50/50 (in log space) with the public data: big real-world gaps still win,
+ * but traffic quirks can't put a weird answer on top.
+ */
+const PRIOR_WEIGHT = Number(process.env.PRIOR_WEIGHT ?? 0.5);
+/** how fast the curated prior falls off down the list (1st = 1, 2nd = 0.82, 3rd = 0.67 ...) */
+const PRIOR_DECAY = 0.82;
 const UA = "HolidayFeudQuestionBuilder/1.0 (educational holiday game; non-commercial)";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CACHE_DIR = path.join(ROOT, ".cache");
@@ -217,7 +227,7 @@ interface OutAnswer {
 }
 
 const questions = QUESTION_BANK.map((q) => {
-  const scored = q.candidates.map((c) => {
+  const scored = q.candidates.map((c, order) => {
     const att = c.articles.map(holidayAttention);
     const v = Math.round(att.reduce((s, a) => s + a.dec, 0));
     const ex = Math.round(att.reduce((s, a) => s + a.excess, 0));
@@ -226,7 +236,7 @@ const questions = QUESTION_BANK.map((q) => {
       return qid ? cleanAliases(aliasesByQid.get(qid) ?? []) : [];
     });
     const aliases = [...new Set([c.label, ...c.label.split(" / "), ...(c.aliases ?? []), ...wd].map((s) => s.trim()).filter(Boolean))];
-    return { label: c.label, views: v, excess: ex, common: commonness(c), aliases, articles: c.articles.map((t) => resolved.get(t)?.title ?? t) };
+    return { label: c.label, order, views: v, excess: ex, common: commonness(c), aliases, articles: c.articles.map((t) => resolved.get(t)?.title ?? t) };
   });
   // A good survey answer is BOTH a word people commonly use (Datamuse) AND tied to the
   // holidays (Wikipedia December bump). The weighted geometric mean needs both:
@@ -238,13 +248,16 @@ const questions = QUESTION_BANK.map((q) => {
     isTitle
       ? Math.pow(Math.max(x.views, 1), 0.5) * Math.pow(Math.max(x.excess, 1), 0.5)
       : Math.pow(x.common, 1 - HOLIDAY_WEIGHT) * Math.pow(Math.max(x.excess, 1), HOLIDAY_WEIGHT);
-  scored.sort((a, b) => blend(b) - blend(a));
-  const weights = scored.map((s) => Math.pow(blend(s), SURVEY_ALPHA));
+  const maxData = Math.max(...scored.map(blend)) || 1;
+  const score = (x: (typeof scored)[number]) =>
+    Math.exp((1 - PRIOR_WEIGHT) * Math.log(Math.max(blend(x), 1e-9) / maxData) + PRIOR_WEIGHT * x.order * Math.log(PRIOR_DECAY));
+  scored.sort((a, b) => score(b) - score(a));
+  const weights = scored.map((s) => Math.pow(score(s), SURVEY_ALPHA));
   // Like a real 100-person survey: the top answers take most of the responses and a
   // long tail of "other" answers shares the rest.
   const headW = weights.slice(0, TOP_K).reduce((a, b) => a + b, 0) || 1;
   const tailW = weights.slice(TOP_K).reduce((a, b) => a + b, 0) || 1;
-  const answers: OutAnswer[] = scored.map(({ common, ...s }, i) => ({
+  const answers: OutAnswer[] = scored.map(({ common, order: _order, ...s }, i) => ({
     ...s,
     frequency: common,
     points: Math.max(1, Math.round(i < TOP_K ? (weights[i] / headW) * TOP_SHARE : (weights[i] / tailW) * (100 - TOP_SHARE))),
@@ -262,7 +275,8 @@ const out = {
     surveyAlpha: SURVEY_ALPHA,
     topShare: `top ${TOP_K} answers share ${TOP_SHARE} of 100 responses`,
     holidayWeight: HOLIDAY_WEIGHT,
-    note: "Points = share of a 100-person 'survey' from commonness in everyday English x the December spike in Wikipedia lookups (common AND seasonal).",
+    curatedPriorWeight: PRIOR_WEIGHT,
+    note: "Points = share of a 100-person 'survey' from commonness in everyday English x the December spike in Wikipedia lookups (common AND seasonal), blended 50/50 with a curated most-said-first order so web-traffic quirks can't top a board.",
   },
   questions,
 };

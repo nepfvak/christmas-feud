@@ -92,6 +92,10 @@ export interface FmAnswerView {
 
 export interface FastMoneyView {
   team: TeamId;
+  /** the winning team has one player: they take both bonus turns themselves */
+  solo: boolean;
+  /** length of the current turn's answering time (excluding the 3s "get ready") */
+  turnMs: number;
   players: [string, string];
   turn: 0 | 1;
   prompts: string[];

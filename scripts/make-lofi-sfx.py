@@ -4,17 +4,25 @@ Synthesizes the mellow "lofi" versions of four game sounds (pure Python, no deps
   strike - wrong answer: a gentle low two-note "bwomp" going down
   reveal - correct answer: a warm electric-piano Dmaj7 roll with tremolo
   tick   - countdown tick: a soft, muted wooden "tok"
+  fanfare - win stinger: a warm rolled Cmaj9 on electric piano with a kalimba sparkle on top
+  theme  - game-win jingle: the "Jingle Bells" chorus as a laid-back lofi e-piano phrase
 Each gets a warm low-pass, a little room reverb and faint vinyl crackle, then is
 encoded to AAC (.m4a) with macOS afconvert into client/public/audio/sfx/.
 
-    python3 scripts/make-lofi-sfx.py
+    python3 scripts/make-lofi-sfx.py              (all of them)
+    python3 scripts/make-lofi-sfx.py fanfare theme (just these)
 """
-import math, os, random, struct, subprocess, tempfile, wave
+import math, os, random, struct, subprocess, sys, tempfile, wave
 
 SR = 44100
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "client", "public", "audio", "sfx")
 random.seed(7)
+ONLY = set(sys.argv[1:])
+
+
+def want(name):
+    return not ONLY or name in ONLY
 
 
 def silence(sec):
@@ -162,25 +170,67 @@ def write(name, buf):
 
 
 # buzz-in: G5 -> D6 kalimba bloop
-buzz = silence(0.5)
-add(buzz, kalimba(783.99, 0.45, 0.8), 0.0)
-add(buzz, kalimba(1174.66, 0.5, 0.7), 0.07)
-write("buzz", finish(buzz, 0.06, 3600))
+if want("buzz"):
+    buzz = silence(0.5)
+    add(buzz, kalimba(783.99, 0.45, 0.8), 0.0)
+    add(buzz, kalimba(1174.66, 0.5, 0.7), 0.07)
+    write("buzz", finish(buzz, 0.06, 3600))
 
 # wrong answer: soft thump + A3 -> F3 'bwomp'
-strike = silence(0.9)
-add(strike, thump(), 0.0)
-add(strike, soft_low(220.0, 0.32, 0.8, tau=0.16), 0.0)
-add(strike, soft_low(174.61, 0.6, 0.85, tau=0.28, bend=0.06), 0.17)
-write("strike", finish(strike, 0.06, 1100))
+if want("strike"):
+    strike = silence(0.9)
+    add(strike, thump(), 0.0)
+    add(strike, soft_low(220.0, 0.32, 0.8, tau=0.16), 0.0)
+    add(strike, soft_low(174.61, 0.6, 0.85, tau=0.28, bend=0.06), 0.17)
+    write("strike", finish(strike, 0.06, 1100))
 
 # correct answer: Dmaj7 electric piano roll (D5 F#5 A5 C#6)
-reveal = silence(1.3)
-for k, f in enumerate((587.33, 739.99, 880.0, 1108.73)):
-    add(reveal, epiano(f, 1.2 - k * 0.08, 0.55), k * 0.055)
-write("reveal", finish(reveal, 0.045, 3000))
+if want("reveal"):
+    reveal = silence(1.3)
+    for k, f in enumerate((587.33, 739.99, 880.0, 1108.73)):
+        add(reveal, epiano(f, 1.2 - k * 0.08, 0.55), k * 0.055)
+    write("reveal", finish(reveal, 0.045, 3000))
 
 # countdown tick: soft muted woodblock, short echo so five in a row don't smear
-tick = silence(0.25)
-add(tick, woodblock(740.0, 0.25, 0.9), 0.0)
-write("tick", finish(tick, 0.03, 2200, wet=0.15, tail=0.2))
+if want("tick"):
+    tick = silence(0.25)
+    add(tick, woodblock(740.0, 0.25, 0.9), 0.0)
+    write("tick", finish(tick, 0.03, 2200, wet=0.15, tail=0.2))
+
+# win stinger: soft bass C, rolled Cmaj9 (C4 E4 G4 B4 D5) on e-piano, then a gentle
+# kalimba sparkle (G5 C6 E6) - a warm "ta-da" instead of brass
+if want("fanfare"):
+    fan = silence(2.4)
+    add(fan, soft_low(130.81, 1.6, 0.5, tau=0.7, bend=0.0), 0.0)
+    for k, f in enumerate((261.63, 329.63, 392.0, 493.88, 587.33)):
+        add(fan, epiano(f, 2.1 - k * 0.1, 0.42, tau=0.9), k * 0.07)
+    for k, f in enumerate((783.99, 1046.5, 1318.51)):
+        add(fan, kalimba(f, 0.9, 0.35 - k * 0.05, tau=0.35), 0.42 + k * 0.11)
+    write("fanfare", finish(fan, 0.05, 2600, wet=0.25, tail=0.8))
+
+# game-win jingle: "Jingle Bells" chorus (public domain) in G, swung and unhurried,
+# e-piano melody over soft maj7 chords
+if want("theme"):
+    beat = 0.33
+    melody = [  # (frequency, start beat, length in beats)
+        (493.88, 0, 1), (493.88, 1, 1), (493.88, 2, 2),
+        (493.88, 4, 1), (493.88, 5, 1), (493.88, 6, 2),
+        (493.88, 8, 1), (587.33, 9, 1), (392.0, 10, 1.5), (440.0, 11.5, 0.5), (493.88, 12, 4),
+    ]
+    chords = [  # (notes, start beat)
+        ((196.0, 246.94, 293.66, 369.99), 0),    # Gmaj7
+        ((196.0, 246.94, 293.66, 369.99), 4),    # Gmaj7
+        ((261.63, 329.63, 392.0, 493.88), 8),    # Cmaj7
+        ((146.83, 220.0, 293.66, 369.99), 10),   # D
+        ((196.0, 246.94, 293.66, 440.0), 12),    # Gadd9
+    ]
+    jb = silence(16 * beat + 0.6)
+    for f, at, length in melody:
+        swing = 0.04 if at % 1 else 0.0  # lazy off-beats
+        add(jb, epiano(f, max(0.45, length * beat * 1.3), 0.5, tau=0.25 + length * 0.12), at * beat + swing)
+    for notes, at in chords:
+        for k, f in enumerate(notes):
+            add(jb, epiano(f, 4 * beat + 0.4, 0.2, tau=0.8), at * beat + k * 0.03)
+        add(jb, soft_low(notes[0] / 2, 2 * beat, 0.35, tau=0.4, bend=0.0), at * beat)
+    add(jb, kalimba(1567.98, 1.0, 0.2, tau=0.4), 12 * beat + 0.1)  # little sparkle on the last note
+    write("theme", finish(jb, 0.05, 2400, wet=0.22, tail=0.8))

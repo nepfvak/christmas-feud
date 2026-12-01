@@ -115,7 +115,7 @@ function useHostSounds(snap: GameSnapshot | null, voice: boolean) {
         case "stealStart":
           // the 3rd lump of coal arrives in the same update as the steal
           playSfx("strike");
-          announce([...v("coal"), ...v("steal")]);
+          announce(v("steal"));
           break;
         case "roundWin": if (e.team != null) announce([{ sfx: "fanfare" }]); break;
         case "gameWin": announce([...v("winner"), { sfx: "fanfare" }, { sfx: "theme" }], { interrupt: true }); break;
@@ -490,7 +490,13 @@ function StatusBar({ snap }: { snap: GameSnapshot }) {
       msg = <span><b>{playerName(snap, r.activePlayerId)}</b>'s turn · {snap.teams[r.controlling!].name}</span>;
       break;
     case "steal":
-      msg = <span className="steal-msg"><b>{snap.teams[r.controlling === 0 ? 1 : 0].name}</b> can steal! Huddle up — <b>{playerName(snap, r.stealPlayerId)}</b> answers.</span>;
+      {
+        const stealTeam = r.controlling === 0 ? 1 : 0;
+        const solo = snap.players.filter((p) => p.team === stealTeam && p.connected).length < 2;
+        msg = solo
+          ? <span className="steal-msg"><b>{snap.teams[stealTeam].name}</b> can steal! <b>{playerName(snap, r.stealPlayerId)}</b> gets one guess.</span>
+          : <span className="steal-msg"><b>{snap.teams[stealTeam].name}</b> can steal! Huddle up — <b>{playerName(snap, r.stealPlayerId)}</b> answers.</span>;
+      }
       break;
     case "roundEnd": {
       const o = r.outcome!;
@@ -538,7 +544,7 @@ function GameOver({ snap }: { snap: GameSnapshot }) {
         <div className="winner-avatars">
           {members.map((p) => <PlayerChip key={p.id} p={p} size={72} />)}
         </div>
-        <p className="muted">Up next: the <b className="gold">Snowball Sprint</b> — two players, five rapid questions, 200 points to win.</p>
+        <p className="muted">Up next: the <b className="gold">Bonus Round</b>! {members.length < 2 ? `${members[0]?.name ?? "Their player"} takes` : `Two players from ${snap.teams[w].name} take`} on the Snowball Sprint: five quick survey questions, 200 points to win.</p>
       </div>
     </div>
   );
@@ -549,40 +555,46 @@ function GameOver({ snap }: { snap: GameSnapshot }) {
 function FastMoneyScreen({ snap, code }: { snap: GameSnapshot; code: string }) {
   const fm = snap.fm!;
   const players = fm.players.map((id) => snap.players.find((p) => p.id === id));
-  const members = snap.players.filter((p) => p.team === fm.team);
-  const ready = snap.phase === "fmPlay" && snap.timer ? serverNow() < snap.timer.endsAt - (fm.turn === 0 ? 20000 : 25000) : false;
+  const members = snap.players.filter((p) => p.team === fm.team && p.connected);
+  const ready = snap.phase === "fmPlay" && snap.timer ? serverNow() < snap.timer.endsAt - fm.turnMs : false;
+  // pick a teammate for a slot; choosing the person already in the other slot swaps them
+  const pick = (slot: 0 | 1, id: string) => {
+    const next = [...fm.players] as [string, string];
+    const other = slot === 0 ? 1 : 0;
+    if (next[other] === id) next[other] = next[slot];
+    next[slot] = id;
+    socket.emit("host:fmPlayers", { p1: next[0], p2: next[1] });
+  };
   return (
     <div className="fm">
       <header className="host-top">
         <Logo size="sm" />
-        <div className="round-pill"><span>Snowball Sprint</span><span className="mult">{snap.teams[fm.team].name}</span></div>
+        <div className="round-pill"><span>Bonus Round</span><span className="mult">{snap.teams[fm.team].name}</span></div>
         <div className="join-badge"><b>{code}</b></div>
       </header>
 
       {snap.phase === "fmIntro" ? (
         <div className="fm-intro panel holly">
           <img className="snowball" src="/ui/snowball.webp" alt="" width={300} height={251} />
+          <span className="eyebrow">Bonus Round</span>
           <h1>Snowball Sprint</h1>
-          <p className="lede">Five quick survey questions. Player one gets <b>20 seconds</b>, player two gets <b>25</b> — and can't repeat an answer. Together, score <b className="gold">200 points</b> to win!</p>
+          {fm.solo ? (
+            <p className="lede">{players[0]?.name ?? "Their player"} takes both turns: <b>20 seconds</b> for five survey questions, then <b>25 more</b> to answer them again without repeating. Score <b className="gold">{fm.target} points</b> to win!</p>
+          ) : (
+            <p className="lede">Five quick survey questions. Player one gets <b>20 seconds</b>, player two gets <b>25</b> — and can't repeat an answer. Together, score <b className="gold">{fm.target} points</b> to win!</p>
+          )}
           <div className="fm-pickers">
-            {[0, 1].map((i) => (
+            {(fm.solo && members.length < 2 ? [0] : [0, 1]).map((i) => (
               <label key={i} className="fm-picker">
-                <span className="eyebrow">Player {i + 1}</span>
+                <span className="eyebrow">{fm.solo && members.length < 2 ? "Plays both turns" : `Player ${i + 1}`}</span>
                 {players[i] && <Avatar config={players[i]!.avatar} size={96} />}
-                <select
-                  value={fm.players[i]}
-                  onChange={(e) => {
-                    const next = [...fm.players] as [string, string];
-                    next[i] = e.target.value;
-                    socket.emit("host:fmPlayers", { p1: next[0], p2: next[1] });
-                  }}
-                >
+                <select value={fm.players[i]} onChange={(e) => pick(i as 0 | 1, e.target.value)}>
                   {members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </select>
               </label>
             ))}
           </div>
-          <p className="muted small">Player 2: look away from the screen while Player 1 answers!</p>
+          {!fm.solo && <p className="muted small">Player 2: look away from the screen while Player 1 answers!</p>}
         </div>
       ) : (
         <div className="fm-board panel">
@@ -605,8 +617,8 @@ function FastMoneyScreen({ snap, code }: { snap: GameSnapshot; code: string }) {
           </div>
           <div className="fm-grid">
             <div className="fm-head"></div>
-            <div className="fm-head">{players[0]?.name}</div>
-            <div className="fm-head">{players[1]?.name}</div>
+            <div className="fm-head">{fm.solo ? `${players[0]?.name}: 1st turn` : players[0]?.name}</div>
+            <div className="fm-head">{fm.solo ? "2nd turn" : players[1]?.name}</div>
             {fm.prompts.map((prompt, i) => (
               <FmRow key={i} i={i} prompt={prompt} snap={snap} />
             ))}
@@ -620,7 +632,7 @@ function FastMoneyScreen({ snap, code }: { snap: GameSnapshot; code: string }) {
             {fm.won && <img className="trophy" src="/ui/trophy.webp" alt="" width={442} height={460} />}
             <span className="eyebrow">{fm.total} points</span>
             <h1>{fm.won ? "You did it!" : "So close!"}</h1>
-            <p>{fm.won ? `${snap.teams[fm.team].name} conquered the Snowball Sprint!` : `Needed ${fm.target}. What a game, everyone!`}</p>
+            <p>{fm.won ? `${snap.teams[fm.team].name} won the bonus round!` : `Needed ${fm.target}. What a game, everyone!`}</p>
           </div>
         </div>
       )}
@@ -633,7 +645,8 @@ function FmRow({ i, prompt, snap }: { i: number; prompt: string; snap: GameSnaps
   const active = snap.phase === "fmPlay" && fm.cursor === i;
   const cell = (turn: 0 | 1) => {
     const a = fm.answers[turn][i];
-    const covered = snap.phase === "fmPlay" && (turn === 0 ? fm.turn === 1 : true);
+    // player 1's answers are hidden while player 2 plays (a solo player already knows theirs)
+    const covered = snap.phase === "fmPlay" && (turn === 0 ? fm.turn === 1 && !fm.solo : true);
     if (covered || !a.revealed)
       return <div className={`fm-cell ${covered && turn === 0 && fm.turn === 1 ? "covered" : ""}`}><span className="fm-text">{turn === 0 && fm.turn === 1 && snap.phase === "fmPlay" ? "❄ ❄ ❄" : ""}</span><span className="fm-pts" /></div>;
     return (
@@ -659,9 +672,9 @@ function nextLabel(snap: GameSnapshot): string | null {
   switch (snap.phase) {
     case "roundIntro": return "Skip intro";
     case "roundEnd": return r && r.slots.some((s) => !s.revealed) ? "Reveal answer" : "Continue";
-    case "gameOver": return "Snowball Sprint";
-    case "fmIntro": return "Start player 1";
-    case "fmReveal": return snap.fm && snap.fm.turn === 0 && snap.fm.revealStep >= 5 ? "Start player 2" : null;
+    case "gameOver": return "Bonus round";
+    case "fmIntro": return snap.fm?.solo ? "Start 1st turn" : "Start player 1";
+    case "fmReveal": return snap.fm && snap.fm.turn === 0 && snap.fm.revealStep >= 5 ? (snap.fm.solo ? "Start 2nd turn" : "Start player 2") : null;
     case "fmEnd": return "Back to lobby";
     default: return null;
   }

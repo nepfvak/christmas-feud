@@ -271,7 +271,8 @@ kbd {
   transition: opacity 0.2s;
 }
 .member:hover .kick, .kick:focus-visible { opacity: 1; }
-.lobby-footer { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 1em; padding-right: 9em; }
+/* keep clear of the round dock buttons in the bottom-right corner (4 icons of 2.8em + gaps + edge) */
+.lobby-footer { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 1em; padding-right: calc(4 * 2.8em + 3 * 0.6em + 2.4em); }
 .lobby-footer .btn-primary.big { width: auto; min-width: 16em; }
 .target-select { display: flex; align-items: center; gap: 0.6em; font-weight: 700; color: var(--muted); }
 .target-select select, .fm-picker select {
@@ -527,6 +528,7 @@ button.chip:hover svg { transform: translateY(-3px) rotate(-3deg); }
 /* ---------- snowball sprint ---------- */
 .fm-intro { margin: auto; padding: 2.4em 3em; max-width: 52em; text-align: center; display: flex; flex-direction: column; gap: 1.2em; align-items: center; }
 .fm-intro h1 { font-size: 4em; color: var(--gold); }
+.fm-intro .eyebrow { margin-bottom: -1em; }
 .lede { font-size: 1.35em; line-height: 1.4; }
 .fm-pickers { display: flex; gap: 3em; }
 .fm-picker { display: flex; flex-direction: column; align-items: center; gap: 0.6em; }

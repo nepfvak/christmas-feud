@@ -294,7 +294,10 @@ function PhaseView({ snap, me, fmProgress, onLeave }: { snap: GameSnapshot; me: 
       );
     }
     case "steal": {
-      if (r!.stealPlayerId === me.id) return <AnswerBox snap={snap} title="Steal it! Huddle with your team, then answer" />;
+      if (r!.stealPlayerId === me.id) {
+        const solo = snap.players.filter((p) => p.team === myTeam && p.connected).length < 2;
+        return <AnswerBox snap={snap} title={solo ? "Steal it! One guess for all the points" : "Steal it! Huddle with your team, then answer"} />;
+      }
       const stealing = r!.controlling !== myTeam;
       return (
         <Big eyebrow={stealing ? "Steal chance!" : "Uh oh…"} title={stealing ? `Huddle up! Tell ${name(snap, r!.stealPlayerId)} your best guess` : `${snap.teams[myTeam === 0 ? 1 : 0].name} is trying to steal`}>
@@ -313,23 +316,26 @@ function PhaseView({ snap, me, fmProgress, onLeave }: { snap: GameSnapshot; me: 
     }
     case "gameOver": {
       const won = snap.winner === myTeam;
-      return <Big eyebrow={won ? "Victory!" : "Great game!"} title={won ? "Your team wins! 🎉" : `${snap.teams[snap.winner ?? 0].name} wins`}><p className="muted">{won ? "Two of you are headed to the Snowball Sprint…" : "Stick around for the Snowball Sprint!"}</p></Big>;
+      return <Big eyebrow={won ? "Victory!" : "Great game!"} title={won ? "Your team wins! 🎉" : `${snap.teams[snap.winner ?? 0].name} wins`}><p className="muted">{won ? "Two of you are headed to the bonus round…" : "Stick around for the bonus round!"}</p></Big>;
     }
     case "fmIntro": {
       const fm = snap.fm!;
       const idx = fm.players.indexOf(me.id);
-      return <Big eyebrow="Snowball Sprint" title={idx >= 0 ? `You're player ${idx + 1}!` : "Bonus round!"}><p className="muted">{idx === 1 ? "Don't look at the big screen while player 1 answers!" : idx === 0 ? "Answer 5 questions fast. You'll have 20 seconds." : "Cheer them on!"}</p></Big>;
+      if (fm.solo && idx >= 0) {
+        return <Big eyebrow="Bonus Round" title="You're playing both turns!"><p className="muted">20 seconds for five questions, then 25 more to answer them again without repeating yourself. Score {fm.target} points to win!</p></Big>;
+      }
+      return <Big eyebrow="Bonus Round" title={idx >= 0 ? `You're player ${idx + 1}!` : "Bonus round!"}><p className="muted">{idx === 1 ? "Don't look at the big screen while player 1 answers!" : idx === 0 ? "Answer 5 questions fast. You'll have 20 seconds." : "Cheer them on!"}</p></Big>;
     }
     case "fmPlay": {
       const fm = snap.fm!;
       if (fm.players[fm.turn] === me.id) return <FastMoneyPad snap={snap} progress={fmProgress} />;
       const waiting = fm.players[1] === me.id && fm.turn === 0;
-      return <Big eyebrow="Snowball Sprint" title={waiting ? "Look away from the screen! 🙈" : `${name(snap, fm.players[fm.turn])} is sprinting!`}><TimerRing timer={snap.timer} size={64} offsetMs={3000} /></Big>;
+      return <Big eyebrow="Bonus Round" title={waiting ? "Look away from the screen! 🙈" : `${name(snap, fm.players[fm.turn])} is sprinting!`}><TimerRing timer={snap.timer} size={64} offsetMs={3000} /></Big>;
     }
     case "fmReveal":
-      return <Big eyebrow="Snowball Sprint" title={`${snap.fm!.total} points so far`}><p className="muted">Eyes on the big screen!</p></Big>;
+      return <Big eyebrow="Bonus Round" title={`${snap.fm!.total} points so far`}><p className="muted">Eyes on the big screen!</p></Big>;
     case "fmEnd":
-      return <Big eyebrow="Snowball Sprint" title={snap.fm!.won ? "WINNERS! 🎉" : "So close!"}><p className="muted">{snap.fm!.total} points. Thanks for playing!</p></Big>;
+      return <Big eyebrow="Bonus Round" title={snap.fm!.won ? "WINNERS! 🎉" : "So close!"}><p className="muted">{snap.fm!.total} points. Thanks for playing!</p></Big>;
   }
 }
 
@@ -475,7 +481,8 @@ function FastMoneyPad({ snap, progress }: { snap: GameSnapshot; progress: FmProg
   };
   if (ready) {
     const s = Math.ceil(((progress?.readyUntil ?? 0) - serverNow()) / 1000);
-    return <Big eyebrow="Snowball Sprint" title={s > 0 ? `${s}…` : "GO!"}><p className="muted">Answer fast. Tap “Pass” to come back to one later.</p></Big>;
+    const again = snap.fm?.solo && snap.fm.turn === 1;
+    return <Big eyebrow={again ? "Bonus Round · 2nd turn" : "Bonus Round"} title={s > 0 ? `${s}…` : "GO!"}><p className="muted">{again ? "Same questions. Don't repeat your first answers! " : "Answer fast. "}Tap “Pass” to come back to one later.</p></Big>;
   }
   return (
     <form className="answer fm-pad" onSubmit={submit}>
