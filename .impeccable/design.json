@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T02:50:47+00:00",
+  "title": "Design System: Holiday Feud!",
+  "extensions": {
+    "colorMeta": {
+      "cranberry-stage": {
+        "role": "neutral",
+        "displayName": "Cranberry Stage",
+        "canonical": "#5c0f1c",
+        "tonalRamp": [
+          "#37151b",
+          "#671f2c",
+          "#9d2439",
+          "#d72442",
+          "#da5b71",
+          "#df919e",
+          "#e8c2c9",
+          "#f7eeef"
+        ],
+        "cssVar": "--stage"
+      },
+      "cranberry-stage-hi": {
+        "role": "neutral",
+        "displayName": "Cranberry Stage (Lit)",
+        "canonical": "#74172a",
+        "tonalRamp": [
+          "#36171d",
+          "#652230",
+          "#98293f",
+          "#d12a4c",
+          "#d66078",
+          "#dc94a3",
+          "#e7c3cb",
+          "#f7eef0"
+        ],
+        "cssVar": "--stage-hi"
+      },
+      "cranberry-stage-lo": {
+        "role": "neutral",
+        "displayName": "Cranberry Stage (Shadow)",
+        "canonical": "#3a0811",
+        "tonalRamp": [
+          "#38141b",
+          "#691e2b",
+          "#a02138",
+          "#dc1f41",
+          "#de5870",
+          "#e18f9e",
+          "#e9c1c8",
+          "#f7edef"
+        ],
+        "cssVar": "--stage-lo"
+      },
+      "evergreen-enamel": {
+        "role": "secondary",
+        "displayName": "Evergreen Enamel",
+        "canonical": "#0f3d2e",
+        "tonalRamp": [
+          "#18342b",
+          "#25624e",
+          "#2e9372",
+          "#32c998",
+          "#65d0ad",
+          "#97d8c3",
+          "#c5e5db",
+          "#eef6f4"
+        ],
+        "cssVar": "--pine"
+      },
+      "evergreen-enamel-hi": {
+        "role": "secondary",
+        "displayName": "Evergreen Enamel Sheen",
+        "canonical": "#18533f",
+        "tonalRamp": [
+          "#19332a",
+          "#285f4c",
+          "#328f6f",
+          "#39c294",
+          "#6accab",
+          "#9ad6c2",
+          "#c7e4da",
+          "#eff6f3"
+        ],
+        "cssVar": "--pine-hi"
+      },
+      "evergreen-enamel-lo": {
+        "role": "secondary",
+        "displayName": "Evergreen Enamel Frame",
+        "canonical": "#08261c",
+        "tonalRamp": [
+          "#17362b",
+          "#23644e",
+          "#2a9773",
+          "#2ccf99",
+          "#61d4ae",
+          "#95dbc4",
+          "#c4e6db",
+          "#eef6f4"
+        ],
+        "cssVar": "--pine-lo"
+      },
+      "wrapping-red": {
+        "role": "primary",
+        "displayName": "Wrapping Red",
+        "canonical": "#d7263d",
+        "tonalRamp": [
+          "#37161a",
+          "#66202a",
+          "#9b2635",
+          "#d5263d",
+          "#d95d6d",
+          "#de929c",
+          "#e8c3c7",
+          "#f7eeef"
+        ],
+        "cssVar": "--red"
+      },
+      "wrapping-red-lo": {
+        "role": "primary",
+        "displayName": "Wrapping Red Deep",
+        "canonical": "#9c1528",
+        "tonalRamp": [
+          "#381419",
+          "#691d28",
+          "#a02133",
+          "#dd1f39",
+          "#de576a",
+          "#e18f9b",
+          "#e9c1c7",
+          "#f7edef"
+        ],
+        "cssVar": "--red-lo"
+      },
+      "bulb-glow": {
+        "role": "primary",
+        "displayName": "Bulb Glow",
+        "canonical": "#ffe3a0",
+        "tonalRamp": [
+          "#3e300f",
+          "#755811",
+          "#b4830d",
+          "#fab101",
+          "#f3bf42",
+          "#eece82",
+          "#f0e0bb",
+          "#f9f5ec"
+        ],
+        "cssVar": "--bulb"
+      },
+      "bulb-hot": {
+        "role": "primary",
+        "displayName": "Bulb Hot",
+        "canonical": "#fff8e3",
+        "tonalRamp": [
+          "#3e320f",
+          "#755c11",
+          "#b48a0d",
+          "#fabc01",
+          "#f3c742",
+          "#eed382",
+          "#f0e2bb",
+          "#f9f5ec"
+        ],
+        "cssVar": "--bulb-hot"
+      },
+      "ribbon-brass": {
+        "role": "secondary",
+        "displayName": "Ribbon Brass",
+        "canonical": "#e2ad4f",
+        "tonalRamp": [
+          "#372b15",
+          "#674d20",
+          "#9d7125",
+          "#d79724",
+          "#daac5b",
+          "#dec391",
+          "#e8dac2",
+          "#f7f4ee"
+        ],
+        "cssVar": "--brass"
+      },
+      "cue-cream": {
+        "role": "neutral",
+        "displayName": "Cue Cream",
+        "canonical": "#fbf3e3",
+        "tonalRamp": [
+          "#382c15",
+          "#69501e",
+          "#9f7522",
+          "#db9d20",
+          "#ddb159",
+          "#e0c590",
+          "#e9dcc1",
+          "#f7f4ed"
+        ],
+        "cssVar": "--cream"
+      },
+      "cue-cream-2": {
+        "role": "neutral",
+        "displayName": "Cue Cream Deep",
+        "canonical": "#f0e3c9",
+        "tonalRamp": [
+          "#342b19",
+          "#604d27",
+          "#907031",
+          "#c49537",
+          "#cdab69",
+          "#d6c29a",
+          "#e4dac6",
+          "#f6f3ef"
+        ],
+        "cssVar": "--cream-2"
+      },
+      "cocoa-ink": {
+        "role": "neutral",
+        "displayName": "Cocoa Ink",
+        "canonical": "#2b1510",
+        "tonalRamp": [
+          "#311f1b",
+          "#5a352d",
+          "#87483a",
+          "#b75a45",
+          "#c38172",
+          "#d1a89f",
+          "#e1cdc9",
+          "#f5f0ef"
+        ],
+        "cssVar": "--ink"
+      },
+      "cocoa-ink-soft": {
+        "role": "neutral",
+        "displayName": "Cocoa Ink Soft",
+        "canonical": "#6a4a3c",
+        "tonalRamp": [
+          "#2d2420",
+          "#513e36",
+          "#785749",
+          "#a0705b",
+          "#b39182",
+          "#c7b2a9",
+          "#dcd2ce",
+          "#f4f2f0"
+        ],
+        "cssVar": "--ink-soft"
+      },
+      "on-stage": {
+        "role": "neutral",
+        "displayName": "On Stage",
+        "canonical": "#fff4e6",
+        "tonalRamp": [
+          "#3e290f",
+          "#754911",
+          "#b46b0d",
+          "#fa8d01",
+          "#f3a542",
+          "#eebe82",
+          "#f0d8bb",
+          "#f9f3ec"
+        ],
+        "cssVar": "--on-stage"
+      },
+      "on-stage-soft": {
+        "role": "neutral",
+        "displayName": "On Stage Soft",
+        "canonical": "#f2cfc6",
+        "tonalRamp": [
+          "#351e17",
+          "#633124",
+          "#95412c",
+          "#cc4f2f",
+          "#d27a63",
+          "#daa496",
+          "#e6cbc4",
+          "#f6f0ee"
+        ],
+        "cssVar": "--on-stage-soft"
+      },
+      "hit-green": {
+        "role": "tertiary",
+        "displayName": "Hit Green",
+        "canonical": "#3cc483",
+        "tonalRamp": [
+          "#1a3327",
+          "#295e45",
+          "#348d63",
+          "#3bc081",
+          "#6cca9d",
+          "#9bd5b9",
+          "#c7e3d6",
+          "#eff6f2"
+        ],
+        "cssVar": "--hit"
+      },
+      "team-gingerbread": {
+        "role": "tertiary",
+        "displayName": "Team Gingerbread",
+        "canonical": "#f6a04a",
+        "tonalRamp": [
+          "#3c2611",
+          "#714316",
+          "#ac6115",
+          "#ef7e0d",
+          "#eb9b4b",
+          "#e9b887",
+          "#edd5bd",
+          "#f8f2ec"
+        ],
+        "cssVar": "--team0"
+      },
+      "team-peppermint": {
+        "role": "tertiary",
+        "displayName": "Team Peppermint",
+        "canonical": "#58d6c4",
+        "tonalRamp": [
+          "#183430",
+          "#256259",
+          "#2e9385",
+          "#32c9b4",
+          "#65d0c1",
+          "#97d9cf",
+          "#c5e5e1",
+          "#eef6f5"
+        ],
+        "cssVar": "--team1"
+      },
+      "flip-card": {
+        "role": "neutral",
+        "displayName": "Flip Card",
+        "canonical": "#1d1412",
+        "tonalRamp": [
+          "#2c2321",
+          "#4f3c38",
+          "#74544d",
+          "#9b6b60",
+          "#b08e86",
+          "#c5b0ab",
+          "#dbd1cf",
+          "#f4f1f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Show Title (Shrikhand)",
+        "purpose": "Round titles, winner card, home and phone celebration headings, buzzer face. 6.4em on TV title cards, 2.1-2.8rem on phone."
+      },
+      "headline": {
+        "displayName": "Phone Headline (Big Shoulders)",
+        "purpose": "Phone status headlines and answer headers."
+      },
+      "title": {
+        "displayName": "Question (Figtree 800)",
+        "purpose": "The question on its cue card."
+      },
+      "body": {
+        "displayName": "Body (Figtree)",
+        "purpose": "Explanations, status ticker, ledes."
+      },
+      "label": {
+        "displayName": "Label (Big Shoulders, uppercase)",
+        "purpose": "Bank plate, field labels, dock headings, team tags, badges, buttons."
+      },
+      "scoreboard": {
+        "displayName": "Scoreboard (Big Shoulders, tabular)",
+        "purpose": "Flip digits, answers, points, join and room codes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cabinet-lift",
+        "value": "0 0 0 2px rgba(226, 173, 79, 0.55), 0 18px 40px rgba(20, 0, 4, 0.45)",
+        "purpose": "Every marquee; brass ring drops to 0.25 when dim."
+      },
+      {
+        "name": "cue-card-lift",
+        "value": "0 2px 0 rgba(120, 80, 40, 0.25), 0 12px 28px rgba(20, 0, 4, 0.4)",
+        "purpose": "Question card and phone cards."
+      },
+      {
+        "name": "enamel-sheen",
+        "value": "inset 0 2px 0 rgba(255, 255, 255, 0.06), inset 0 -3px 0 rgba(0, 0, 0, 0.2)",
+        "purpose": "Marquee faces and presents."
+      },
+      {
+        "name": "recessed-well",
+        "value": "inset 0 2px 6px rgba(0, 0, 0, 0.35)",
+        "purpose": "Status ticker, empty sprint cells, code input."
+      },
+      {
+        "name": "button-lip",
+        "value": "inset 0 -0.18em 0 rgba(120, 70, 10, 0.28), 0 6px 16px rgba(20, 0, 4, 0.35)",
+        "purpose": "Primary buttons on the stage."
+      },
+      {
+        "name": "bulb-bloom",
+        "value": "drop-shadow(0 0 calc(var(--ring) * 0.3) rgba(255, 214, 130, 0.75))",
+        "purpose": "Filter on live marquee bulbs only."
+      },
+      {
+        "name": "winner-glow",
+        "value": "0 0 0 3px #ffe3a0, 0 0 46px rgba(255, 227, 160, 0.45), 0 18px 40px rgba(20, 0, 4, 0.45)",
+        "purpose": "The winning tower."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing for entrances and state changes."
+      },
+      {
+        "name": "ease-flip",
+        "value": "cubic-bezier(0.3, 1.25, 0.5, 1)",
+        "purpose": "Present tile flip (0.75s) with a small game-show overshoot."
+      },
+      {
+        "name": "bulb-chase",
+        "value": "0.9s steps(1) infinite (two interleaved bulb sets, 1 / 0.18 opacity)",
+        "purpose": "Live marquees; buzzer ring chases at 0.7s. Steady under reduced motion."
+      },
+      {
+        "name": "entrances",
+        "value": "drop-in 0.6s, zoom-in 0.4-0.6s, pop-in 0.4-0.5s, slide-up 0.25-0.4s",
+        "purpose": "Question card, title cards, chips and badges, ticker and menus."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations and transitions to 0.01ms; bulbs steady at 0.9",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-aspect",
+        "value": "max-aspect-ratio: 4/3"
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (stage)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lit studio button for the main action on cranberry or evergreen.",
+      "html": "<button class=\"ds-btn-primary\">Next <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14 M13 6l6 6-6 6\"/></svg></button>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-btn-primary{display:inline-flex;align-items:center;gap:.5em;border:0;border-radius:12px;padding:.62em 1.3em .58em;font-family:var(--font-board);font-weight:800;font-size:1.25em;letter-spacing:.06em;text-transform:uppercase;background:var(--bulb);color:var(--ink);box-shadow:inset 0 -.18em 0 rgba(120,70,10,.28),0 6px 16px rgba(20,0,4,.35);transition:transform .12s var(--ease-out),background-color .2s,box-shadow .2s;cursor:pointer}.ds-btn-primary:hover{background:var(--bulb-hot);box-shadow:inset 0 -.18em 0 rgba(120,70,10,.28),0 0 0 4px rgba(255,227,160,.25),0 6px 16px rgba(20,0,4,.35)}.ds-btn-primary:active{transform:translateY(2px) scale(.99)}.ds-btn-primary:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}"
+    },
+    {
+      "name": "Primary Button (cue card)",
+      "kind": "button",
+      "refersTo": "button-primary-on-cue",
+      "description": "The primary action on a cream cue card switches to Wrapping Red.",
+      "html": "<div class=\"ds-cue\"><button class=\"ds-btn-cue\">Join game</button></div>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-cue{background:var(--cream);padding:18px;border-radius:18px}.ds-btn-cue{border:0;border-radius:12px;padding:.62em 1.3em .58em;font-family:var(--font-board);font-weight:800;font-size:1.25em;letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;box-shadow:inset 0 -.18em 0 rgba(60,0,10,.35),0 6px 14px rgba(90,10,25,.25);transition:transform .12s var(--ease-out),background-color .2s;cursor:pointer}.ds-btn-cue:hover{background:#e3344b}.ds-btn-cue:active{transform:translateY(2px) scale(.99)}.ds-btn-cue:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: transparent with an inset ring that lights on hover.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-btn-ghost\">Leave</button></div>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-stage{background:var(--stage);padding:20px}.ds-btn-ghost{border:0;border-radius:12px;padding:.62em 1.3em .58em;font-family:var(--font-board);font-weight:800;font-size:1.25em;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--on-stage);box-shadow:inset 0 0 0 2px rgba(255,244,230,.32);transition:box-shadow .2s,transform .12s;cursor:pointer}.ds-btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--bulb)}.ds-btn-ghost:active{transform:scale(.98)}.ds-btn-ghost:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "text-input",
+      "description": "Phone field on a cream card: label voice above, white field, red focus ring.",
+      "html": "<div class=\"ds-cue\"><label class=\"ds-field\">Your name<input class=\"ds-input\" placeholder=\"Type your name\"></label></div>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-cue{background:var(--cream);padding:18px;border-radius:18px}.ds-field{display:flex;flex-direction:column;gap:6px;font-family:var(--font-board);font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}.ds-input{font-family:var(--font-body);font-size:18px;font-weight:700;text-transform:none;letter-spacing:0;padding:14px 16px;border-radius:12px;border:0;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(43,21,16,.18)}.ds-input::placeholder{color:var(--ink-soft)}.ds-input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--red),0 0 0 4px rgba(215,38,61,.15)}"
+    },
+    {
+      "name": "Marquee (live)",
+      "kind": "card",
+      "refersTo": "marquee-board",
+      "description": "The core container: a bulb ring around an evergreen face; live bulbs chase and bloom, idle ones dim.",
+      "html": "<div class=\"ds-marquee\"><span class=\"ds-bulbs\"></span><div class=\"ds-face\">On air</div></div>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-marquee{position:relative;padding:16px;border-radius:1.1em;background:var(--pine-lo);box-shadow:0 0 0 2px rgba(226,173,79,.55),0 18px 40px rgba(20,0,4,.45);width:280px}.ds-bulbs{position:absolute;inset:0;border-radius:inherit;padding:16px;pointer-events:none;background-image:radial-gradient(circle at 25% 25%, var(--bulb-hot) 0 1.3px, var(--bulb) 2.4px, rgba(255,196,92,0.45) 3.5px, transparent 5.4px), radial-gradient(circle at 75% 75%, var(--bulb-hot) 0 1.3px, var(--bulb) 2.4px, rgba(255,196,92,0.45) 3.5px, transparent 5.4px);background-size:32px 32px;background-repeat:round;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.9;filter:drop-shadow(0 0 5px rgba(255,214,130,.75));animation:ds-chase .9s steps(1) infinite}.ds-marquee:hover .ds-bulbs{opacity:1}.ds-face{position:relative;border-radius:.55em;background:var(--pine);color:var(--on-stage);padding:28px;text-align:center;font-family:var(--font-board);font-weight:800;font-size:1.6em;text-transform:uppercase;letter-spacing:.06em;box-shadow:inset 0 2px 0 rgba(255,255,255,.06),inset 0 -3px 0 rgba(0,0,0,.2)}@keyframes ds-chase{0%{opacity:1}50%{opacity:.18}}@media (prefers-reduced-motion:reduce){.ds-bulbs{animation:none}}"
+    },
+    {
+      "name": "Present Tile",
+      "kind": "custom",
+      "refersTo": "present-tile",
+      "description": "Hidden answer as a wrapped present; hover flips it to the cream answer face.",
+      "html": "<div class=\"ds-slot\" tabindex=\"0\"><div class=\"ds-inner\"><div class=\"ds-f ds-front\"><span class=\"ds-rv\"></span><span class=\"ds-rh\"></span><span class=\"ds-num\">1</span></div><div class=\"ds-f ds-back\"><span class=\"ds-lab\">Into the Unknown</span><span class=\"ds-pts\">16</span></div></div></div>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-slot{width:340px;height:64px;perspective:900px;font-size:16px}.ds-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s var(--ease-flip)}.ds-slot:hover .ds-inner,.ds-slot:focus-visible .ds-inner{transform:rotateX(-180deg)}.ds-slot:focus-visible{outline:3px solid var(--bulb);outline-offset:3px;border-radius:.45em}.ds-f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:.45em;display:flex;align-items:center;overflow:hidden}.ds-front{justify-content:center;background:linear-gradient(180deg,#e2354b,var(--red) 40%,var(--red-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -4px 0 rgba(0,0,0,.18)}.ds-rv,.ds-rh{position:absolute;background:var(--brass)}.ds-rv{left:50%;top:0;bottom:0;width:.95em;transform:translateX(-50%)}.ds-rh{top:50%;left:0;right:0;height:.5em;transform:translateY(-50%)}.ds-num{position:relative;width:2.4em;height:2.4em;border-radius:50%;display:grid;place-items:center;font-family:var(--font-board);font-weight:900;font-size:1.3em;color:var(--ink);background:var(--cream);box-shadow:0 0 0 .12em var(--brass),0 3px 8px rgba(0,0,0,.35)}.ds-back{transform:rotateX(180deg);justify-content:space-between;padding:0 .35em 0 .9em;background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 2px var(--brass)}.ds-lab{font-family:var(--font-board);font-weight:800;font-size:1.6em;text-transform:uppercase;letter-spacing:.02em}.ds-pts{height:calc(100% - .7em);aspect-ratio:1.2;border-radius:.3em;display:grid;place-items:center;background:var(--pine);color:var(--bulb);font-family:var(--font-board);font-weight:900;font-size:1.5em}"
+    },
+    {
+      "name": "Flip-Digit Scoreboard",
+      "kind": "custom",
+      "refersTo": "flip-digit",
+      "description": "Dark split cards with warm digits, padded with blanks.",
+      "html": "<span class=\"ds-flip\"><span class=\"ds-cell ds-blank\"></span><span class=\"ds-cell\">1</span><span class=\"ds-cell\">6</span></span>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-flip{display:inline-flex;gap:.08em;font-family:var(--font-board);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;font-size:56px}.ds-cell{position:relative;width:.78em;height:1.12em;display:grid;place-items:center;border-radius:.1em;color:var(--bulb-hot);background:linear-gradient(180deg,#1d1412 0 49.4%,#120b0a 50.6% 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 .05em .12em rgba(0,0,0,.5);text-shadow:0 0 .25em rgba(255,220,150,.35)}.ds-cell::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}.ds-blank{color:transparent;text-shadow:none}"
+    },
+    {
+      "name": "Team Plate",
+      "kind": "chip",
+      "refersTo": "",
+      "description": "Team identity as color plus pattern: gingerbread dots, peppermint stripes.",
+      "html": "<div class=\"ds-plates\"><div class=\"ds-plate ds-t0\"><span>Team Gingerbread</span></div><div class=\"ds-plate ds-t1\"><span>Team Peppermint</span></div></div>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-plates{display:flex;gap:12px;font-size:16px}.ds-plate{position:relative;overflow:hidden;border-radius:.45em;padding:.45em .8em .4em;text-align:center;color:var(--ink);font-family:var(--font-board);font-weight:900;font-size:1.4em;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}.ds-plate span{position:relative}.ds-plate::before{content:'';position:absolute;inset:0;pointer-events:none}.ds-t0{background:var(--team0)}.ds-t0::before{background:radial-gradient(circle,var(--ink) 0 .13em,transparent .16em) 0 0/.9em .9em;opacity:.22}.ds-t1{background:var(--team1)}.ds-t1::before{background:repeating-linear-gradient(-45deg,#fff 0 .32em,transparent .32em .8em);opacity:.55}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Round dock control with a stroke icon; 'on' fills with bulb glow.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-icon-btn\" aria-label=\"Sound\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M11 5 6 9H2v6h4l5 4V5Z M15.5 8.5a5 5 0 0 1 0 7 M19 5a10 10 0 0 1 0 14\"/></svg></button></div>",
+      "css": ":host{--stage:#5c0f1c;--stage-lo:#3a0811;--pine:#0f3d2e;--pine-hi:#18533f;--pine-lo:#08261c;--red:#d7263d;--red-lo:#9c1528;--bulb:#ffe3a0;--bulb-hot:#fff8e3;--brass:#e2ad4f;--cream:#fbf3e3;--cream-2:#f0e3c9;--ink:#2b1510;--ink-soft:#6a4a3c;--on-stage:#fff4e6;--on-stage-soft:#f2cfc6;--team0:#f6a04a;--team1:#58d6c4;--font-show:'Shrikhand',Georgia,serif;--font-board:'Big Shoulders Display Variable','Arial Narrow',system-ui,sans-serif;--font-body:'Figtree Variable',system-ui,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-flip:cubic-bezier(0.3,1.25,0.5,1);}.ds-stage{background:var(--stage);padding:20px}.ds-icon-btn{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;color:var(--on-stage);background:var(--stage-lo);box-shadow:inset 0 0 0 1.5px rgba(255,227,160,.28),0 4px 10px rgba(20,0,4,.3);transition:box-shadow .2s,color .2s;cursor:pointer}.ds-icon-btn:hover{box-shadow:inset 0 0 0 2px var(--bulb)}.ds-icon-btn:active{color:var(--ink);background:var(--bulb)}.ds-icon-btn:focus-visible{outline:3px solid var(--bulb);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Holiday TV Special Soundstage",
+    "overview": "**Creative North Star: \"The Holiday TV Special Soundstage\"**\n\nEvery screen is a set on a vintage holiday variety special. The ground is a wall of lacquered cranberry stage flats with vertical panel seams; the board is an evergreen enamel cabinet ringed with warm marquee bulbs; questions and copy sit on cream cue cards; scores tick over on dark split flip cards. Hidden answers are wrapped presents that flip over, and strikes are lumps of coal (both carried from the brand's confirmed assets).\n\nLight is the state. Whatever is on air (the controlling team's tower, the board while a team is live, the phone card that wants a tap) has its bulbs chasing and blooming; everything else sits at a dim, nearly-out glow. Hierarchy comes from scale and light, not from extra labels or translucent panels. The TV layout is dense and fills the stage edge to edge so it reads from 30 feet; the phone layout is one cue card at a time with one obvious action.\n\nThe system rejects the dark-glass-panel, gold-gradient dashboard look the previous UI used: surfaces are opaque, painted materials (lacquer, enamel, card stock, brass ribbon), never frosted glass.",
+    "keyCharacteristics": [
+      "Opaque stage materials: cranberry lacquer ground, evergreen enamel cabinets, cream card stock, brass ribbon.",
+      "Marquee bulb rings frame every primary container; their brightness and motion encode state.",
+      "Three type voices: Shrikhand for show titles, Big Shoulders Display for scoreboards, answers and labels, Figtree for reading.",
+      "Team identity is color plus pattern: gingerbread amber with dots, peppermint mint with diagonal stripes.",
+      "A small game-show overshoot on the tile flip; everything else eases out calmly."
+    ],
+    "rules": [
+      {
+        "name": "The Light Is the State Rule",
+        "body": "Bulb glow means \"on air\". A marquee that is live chases at full brightness with a bloom; an idle one drops to a faint glow (0.15 opacity) with a dimmed brass ring. Never light something that is not the current focus.",
+        "section": "colors"
+      },
+      {
+        "name": "The Material, Not Glass Rule",
+        "body": "Every surface is an opaque painted material from the palette. Translucency is limited to overlays, ticker guess pills and quiet hover tints.",
+        "section": "colors"
+      },
+      {
+        "name": "The Team Is Color Plus Pattern Rule",
+        "body": "Gingerbread always carries its dot texture and peppermint its diagonal stripe on plates and selected picks, so team identity never relies on hue alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Shrikhand only for show titles, Big Shoulders only for things the room reads at distance (scores, answers, labels, buttons), Figtree for everything read up close. Do not set paragraphs in Big Shoulders or labels in Shrikhand.",
+        "section": "typography"
+      },
+      {
+        "name": "The Scale Not Eyebrow Rule",
+        "body": "Hierarchy comes from size and voice alone. Context labels follow or sit beside their headline; they are not stacked above it as an eyebrow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Warm Shadow Rule",
+        "body": "Drop shadows are soft and tinted cranberry-black; brightness changes come from bulb glow, never from a colder or harder shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do wrap every primary container in a marquee and drive its state with the bulbs: live chases and blooms, idle dims to 0.15.",
+      "Do put questions and phone copy on Cue Cream with Cocoa Ink text, and switch primary buttons to Wrapping Red on cream.",
+      "Do show scores and codes on flip-digit cards in Big Shoulders with tabular numerals.",
+      "Do pair each team color with its pattern (gingerbread dots, peppermint stripes).",
+      "Do size the TV in em off the viewport-scaled root so the whole set scales together, and keep a bottom band clear for the dock.",
+      "Do keep bulbs steady and drop animations under prefers-reduced-motion.",
+      "Do use the 24px, 2px round-stroke icon set for controls."
+    ],
+    "donts": [
+      "Don't use frosted glass panels or gold gradients; surfaces are opaque materials.",
+      "Don't light a marquee that is not the current focus.",
+      "Don't use team amber or mint for generic UI, or Hit Green for anything but correct answers.",
+      "Don't stack an uppercase label above a headline as an eyebrow; hierarchy comes from scale.",
+      "Don't use emoji or text glyphs as icons.",
+      "Don't set body copy in Big Shoulders or Shrikhand."
+    ]
+  }
+}

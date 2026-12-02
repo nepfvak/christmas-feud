@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type React from "react";
 import type { BoardSlot, PublicPlayer, TimerView } from "../../../shared/types";
 import { serverNow, useTicker } from "../socket";
 import { Avatar } from "./Avatar";
@@ -6,15 +7,45 @@ import { Avatar } from "./Avatar";
 export const TEAM_COLORS = ["var(--team0)", "var(--team1)"] as const;
 
 export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
-  // The 3D logo art for big placements; the small header keeps crisp live text.
-  if (size !== "sm") {
-    return <img className={`logo-img logo-img-${size}`} src="/ui/logo.webp?v=2" alt="Holiday Feud!" width={1200} height={582} draggable={false} />;
-  }
+  return <img className={`logo-img logo-img-${size}`} src="/ui/logo.webp?v=2" alt="Holiday Feud!" width={1200} height={582} draggable={false} />;
+}
+
+/**
+ * A marquee frame: a ring of stage bulbs around its content. Bulbs glow steadily
+ * by default and chase when `live` (the part of the screen that is "on air").
+ */
+export function Marquee({ live, className = "", children, as: Tag = "div", style, onSubmit }: {
+  live?: boolean; className?: string; children: React.ReactNode; as?: "div" | "section" | "aside" | "form"; style?: CSSProperties;
+  onSubmit?: React.FormEventHandler<HTMLFormElement>;
+}) {
   return (
-    <div className={`logo logo-${size}`} aria-label="Holiday Feud!">
-      <span className="logo-word1">Holiday</span>
-      <span className="logo-word2">Feud!</span>
-    </div>
+    <Tag className={`marquee ${live ? "live" : ""} ${className}`} style={style} onSubmit={onSubmit as never}>
+      <span className="bulbs bulbs-a" aria-hidden="true" />
+      <span className="bulbs bulbs-b" aria-hidden="true" />
+      <div className="marquee-face">{children}</div>
+    </Tag>
+  );
+}
+
+/** Letters on flip cards (the join code). */
+export function FlipText({ text, className = "", label }: { text: string; className?: string; label?: string }) {
+  return (
+    <span className={`flip ${className}`} aria-label={label ?? text} role="img">
+      {text.split("").map((ch, i) => <span key={i} className="flip-cell">{ch}</span>)}
+    </span>
+  );
+}
+
+/** Flip-card scoreboard digits, padded with blank cards. */
+export function FlipNumber({ value, digits = 3, className = "" }: { value: number; digits?: number; className?: string }) {
+  const s = String(Math.max(0, Math.round(value)));
+  const cells = s.length >= digits ? s.split("") : [...Array(digits - s.length).fill(""), ...s.split("")];
+  return (
+    <span className={`flip ${className}`} aria-label={String(value)} role="img">
+      {cells.map((d, i) => (
+        <span key={i} className={`flip-cell ${d ? "" : "blank"}`}>{d}</span>
+      ))}
+    </span>
   );
 }
 
@@ -115,7 +146,6 @@ export function Board({ slots, multiplier, compact }: { slots: BoardSlot[]; mult
   );
 }
 
-/** Lumps of coal replace the classic big red X. */
 /** A lump of coal (the strike marker), 3D art in /ui/coal.webp. */
 export function Coal({ size = 64, dim }: { size?: number; dim?: boolean }) {
   return <img src="/ui/coal.webp" width={size} height={size} className={`coal ${dim ? "dim" : ""}`} alt="" draggable={false} />;

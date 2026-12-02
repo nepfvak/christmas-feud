@@ -4,6 +4,7 @@ import {
   randomAvatar, type AvatarOption,
 } from "../../../shared/avatar";
 import { Avatar } from "./Avatar";
+import { Icon } from "./Icons";
 
 const ROWS: { key: keyof AvatarConfig; label: string; options: AvatarOption[] }[] = [
   { key: "hat", label: "Hat", options: AVATAR_HATS },
@@ -22,7 +23,7 @@ export function AvatarEditor({ value, onChange }: { value: AvatarConfig; onChang
       <div className="avatar-preview">
         <Avatar config={value} size={148} />
         <button type="button" className="btn-ghost dice" onClick={() => onChange(randomAvatar())} aria-label="Randomize avatar">
-          🎲 Surprise me
+          <Icon name="dice" /> Surprise me
         </button>
       </div>
       <div className="avatar-rows">
@@ -31,12 +32,12 @@ export function AvatarEditor({ value, onChange }: { value: AvatarConfig; onChang
           const hidden = (row.key === "hair" || row.key === "hairColor") && value.hat > 0;
           return (
             <div className={`avatar-row ${hidden ? "dimmed" : ""}`} key={row.key}>
-              <button type="button" className="arrow" aria-label={`Previous ${row.label}`} onClick={() => step(row.key, row.options.length, -1)}>‹</button>
+              <button type="button" className="arrow" aria-label={`Previous ${row.label}`} onClick={() => step(row.key, row.options.length, -1)}><Icon name="left" size={24} /></button>
               <div className="avatar-row-text">
                 <span className="avatar-row-label">{row.label}{hidden ? " (under hat)" : ""}</span>
                 <span className="avatar-row-value">{row.options[value[row.key]]?.name}</span>
               </div>
-              <button type="button" className="arrow" aria-label={`Next ${row.label}`} onClick={() => step(row.key, row.options.length, 1)}>›</button>
+              <button type="button" className="arrow" aria-label={`Next ${row.label}`} onClick={() => step(row.key, row.options.length, 1)}><Icon name="right" size={24} /></button>
             </div>
           );
         })}

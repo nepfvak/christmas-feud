@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { HostAction, TeamId } from "../../../shared/types";
 import { emitAck, socket, useGame } from "../socket";
 import { Logo, StrikeRow, TimerRing } from "../components/ui";
+import { Icon } from "../components/Icons";
 
 /** The host's private "answer card" on their own phone. */
 export function Remote() {
@@ -32,7 +33,7 @@ export function Remote() {
       <div className="remote-scores">
         {[0, 1].map((t) => <div key={t} className={`team-${t}`}><span>{snap.teams[t].name}</span><b>{snap.teams[t].score}</b></div>)}
       </div>
-      <p className="eyebrow">Phase: {snap.phase}</p>
+      <p className="remote-phase">Phase: {snap.phase}</p>
       {r && inRound && (
         <>
           <h2 className="remote-q">{secret.question}</h2>
@@ -41,7 +42,7 @@ export function Remote() {
             {snap.phase === "play" && <StrikeRow count={r.strikes} size={26} />}
             <TimerRing timer={snap.timer} size={48} />
           </div>
-          {r.lastGuess?.text && <p className="remote-guess">Last guess: “{r.lastGuess.text}” → {r.lastGuess.result}</p>}
+          {r.lastGuess?.text && <p className="remote-guess">Last guess: “{r.lastGuess.text}”: {r.lastGuess.result}</p>}
           <ol className="remote-answers">
             {secret.answers.map((a, i) => (
               <li key={i} className={`${a.onBoard ? "" : "off"} ${a.revealed ? "rev" : ""}`}>
@@ -52,12 +53,12 @@ export function Remote() {
             ))}
           </ol>
           <div className="remote-row">
-            <button onClick={() => act({ type: "undoStrike" })}>↩ Undo strike</button>
-            <button onClick={() => confirm("Skip this round?") && act({ type: "skipRound" })}>⏭ Skip</button>
+            <button onClick={() => act({ type: "undoStrike" })}><Icon name="undo" /> Undo strike</button>
+            <button onClick={() => confirm("Skip this round?") && act({ type: "skipRound" })}><Icon name="skip" /> Skip</button>
           </div>
           {snap.phase === "faceoff" && (
             <div className="remote-row">
-              {[0, 1].map((t) => <button key={t} onClick={() => act({ type: "faceoffWinner", team: t as TeamId })}>Face-off → {snap.teams[t].name}</button>)}
+              {[0, 1].map((t) => <button key={t} onClick={() => act({ type: "faceoffWinner", team: t as TeamId })}>Face-off to {snap.teams[t].name}</button>)}
             </div>
           )}
         </>
@@ -73,7 +74,7 @@ export function Remote() {
         </ol>
       )}
       <button className="btn-primary big remote-next" onClick={() => act(snap.phase === "lobby" ? { type: "start" } : { type: "next" })}>
-        {snap.phase === "lobby" ? "Start game" : "Next ▶"}
+        {snap.phase === "lobby" ? "Start game" : <>Next <Icon name="next" /></>}
       </button>
     </div>
   );

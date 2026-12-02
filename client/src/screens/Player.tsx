@@ -7,7 +7,8 @@ import { unlockAudio, vibrate } from "../audio";
 import { playSfx, preloadClips } from "../clips";
 import { Avatar } from "../components/Avatar";
 import { AvatarEditor } from "../components/AvatarEditor";
-import { Logo, Snow, StrikeRow, TimerRing } from "../components/ui";
+import { FlipNumber, Logo, Marquee, Snow, StrikeRow, TimerRing } from "../components/ui";
+import { Icon } from "../components/Icons";
 
 const PROFILE_KEY = "ss-profile";
 function loadProfile(): { name: string; avatar: AvatarConfig } {
@@ -127,7 +128,7 @@ function JoinForm({ initialCode, onJoined }: { initialCode: string; onJoined: (i
     return (
       <Shell>
         <Logo size="md" />
-        <form className="card join-card" onSubmit={checkCode}>
+        <form className="card join-card cue" onSubmit={checkCode}>
           <label className="field">
             <span>Game code</span>
             <input
@@ -149,10 +150,10 @@ function JoinForm({ initialCode, onJoined }: { initialCode: string; onJoined: (i
   }
   return (
     <Shell>
-      <form className="card join-card" onSubmit={join}>
+      <form className="card join-card cue" onSubmit={join}>
         <div className="join-head">
-          <span className="eyebrow">Joining game</span>
-          <button type="button" className="code-pill" onClick={() => setStep("code")}>{code} ✎</button>
+          <h2>Make your look</h2>
+          <button type="button" className="code-pill" onClick={() => setStep("code")} aria-label={`Game ${code}. Change code`}>{code} <Icon name="edit" size="0.85em" /></button>
         </div>
         <AvatarEditor value={avatar} onChange={setAvatar} />
         <label className="field">
@@ -230,8 +231,12 @@ function Controller({ snap, me, fmProgress, connected, onLeave }: { snap: GameSn
         </div>
         {snap.phase !== "lobby" && (
           <div className="mini-scores" aria-label="Scores">
-            <span className="team-0">{snap.teams[0].score}</span>
-            <span className="team-1">{snap.teams[1].score}</span>
+            {[0, 1].map((t) => (
+              <span key={t} className={`mini-score team-${t}`} title={snap.teams[t].name}>
+                <FlipNumber value={snap.teams[t].score} digits={1} />
+                <i />
+              </span>
+            ))}
           </div>
         )}
       </header>
@@ -256,7 +261,7 @@ function PhaseView({ snap, me, fmProgress, onLeave }: { snap: GameSnapshot; me: 
       return <PhoneLobby snap={snap} me={me} onLeave={onLeave} />;
     case "roundIntro":
       return (
-        <Big eyebrow={r?.suddenDeath ? "Sudden death" : `Round ${r?.number}`} title={r?.multiplier === 1 ? "Here we go!" : r?.multiplier === 2 ? "Double points!" : "Triple points!"}>
+        <Big celebrate context={r?.multiplier === 1 ? "Single points" : r?.multiplier === 2 ? "Double points!" : "Triple points!"} title={r?.suddenDeath ? "Sudden death" : `Round ${r?.number}`}>
           <p className="muted">Eyes on the big screen.</p>
         </Big>
       );
@@ -265,31 +270,31 @@ function PhaseView({ snap, me, fmProgress, onLeave }: { snap: GameSnapshot; me: 
       const inIt = fo.players.includes(me.id);
       if (r!.activePlayerId === me.id) return <AnswerBox snap={snap} title="Face-off! What's your answer?" />;
       if (inIt && fo.stage === "live") return <BuzzButton />;
-      if (inIt && fo.stage === "ready") return <Big eyebrow="You're in the face-off" title="Hands on the buzzer…"><p className="muted">Wait for it…</p></Big>;
-      if (inIt && fo.buzzed && fo.buzzed !== me.id && fo.stage === "first") return <Big eyebrow="Face-off" title={`${name(snap, fo.buzzed)} buzzed first`}><p className="muted">Get ready — you might answer next!</p></Big>;
+      if (inIt && fo.stage === "ready") return <Big context="You're in the face-off" title="Hands on the buzzer…"><p className="muted">Wait for it…</p></Big>;
+      if (inIt && fo.buzzed && fo.buzzed !== me.id && fo.stage === "first") return <Big context="Face-off" title={`${name(snap, fo.buzzed)} buzzed first`}><p className="muted">Get ready, you might answer next!</p></Big>;
       const [a, b] = fo.players;
-      return <Big eyebrow="Face-off" title={`${name(snap, a)} vs ${name(snap, b)}`}><p className="muted">{fo.stage === "live" ? "Who will buzz first?" : r!.activePlayerId ? `${name(snap, r!.activePlayerId)} is answering…` : "Watch the big screen!"}</p></Big>;
+      return <Big context="Face-off" title={`${name(snap, a)} vs ${name(snap, b)}`}><p className="muted">{fo.stage === "live" ? "Who will buzz first?" : r!.activePlayerId ? `${name(snap, r!.activePlayerId)} is answering…` : "Watch the big screen!"}</p></Big>;
     }
     case "playOrPass":
       if (r!.faceoffWinner === me.id) {
         return (
           <div className="choose">
-            <span className="eyebrow">You won the face-off!</span>
             <h2>Play or pass?</h2>
+            <p className="muted">You won the face-off! Should your team play this board, or pass it?</p>
             <TimerRing timer={snap.timer} size={64} />
-            <button className="btn-primary huge" onClick={() => socket.emit("player:choose", true)}>🎁 PLAY</button>
+            <button className="btn-primary huge" onClick={() => socket.emit("player:choose", true)}>Play</button>
             <button className="btn-ghost huge" onClick={() => socket.emit("player:choose", false)}>Pass to {snap.teams[myTeam === 0 ? 1 : 0].name}</button>
           </div>
         );
       }
-      return <Big eyebrow="Face-off won" title={`${name(snap, r!.faceoffWinner)} is deciding…`}><p className="muted">Play or pass?</p></Big>;
+      return <Big context="Face-off won" title={`${name(snap, r!.faceoffWinner)} is deciding…`}><p className="muted">Play or pass?</p></Big>;
     case "play": {
       if (r!.activePlayerId === me.id) return <AnswerBox snap={snap} title="Your turn! Name an answer" showStrikes />;
       const ours = r!.controlling === myTeam;
       return (
-        <Big eyebrow={ours ? "Your team is playing" : "Other team is playing"} title={`${name(snap, r!.activePlayerId)}'s turn`}>
+        <Big context={ours ? "Your team is playing" : "Other team is playing"} title={`${name(snap, r!.activePlayerId)}'s turn`}>
           <StrikeRow count={r!.strikes} size={40} />
-          <p className="muted">{ours ? "Don't shout it out — wait for your turn!" : "Three strikes and your team can steal. Start thinking!"}</p>
+          <p className="muted">{ours ? "Don't shout it out. Wait for your turn!" : "Three strikes and your team can steal. Start thinking!"}</p>
         </Big>
       );
     }
@@ -300,7 +305,7 @@ function PhaseView({ snap, me, fmProgress, onLeave }: { snap: GameSnapshot; me: 
       }
       const stealing = r!.controlling !== myTeam;
       return (
-        <Big eyebrow={stealing ? "Steal chance!" : "Uh oh…"} title={stealing ? `Huddle up! Tell ${name(snap, r!.stealPlayerId)} your best guess` : `${snap.teams[myTeam === 0 ? 1 : 0].name} is trying to steal`}>
+        <Big context={stealing ? "Steal chance!" : "Uh oh…"} title={stealing ? `Huddle up! Tell ${name(snap, r!.stealPlayerId)} your best guess` : `${snap.teams[myTeam === 0 ? 1 : 0].name} is trying to steal`}>
           <TimerRing timer={snap.timer} size={64} />
         </Big>
       );
@@ -309,43 +314,43 @@ function PhaseView({ snap, me, fmProgress, onLeave }: { snap: GameSnapshot; me: 
       const o = r!.outcome!;
       const ours = o.team === myTeam;
       return (
-        <Big eyebrow={o.team == null ? "Round over" : ours ? "Your team scored!" : "Round over"} title={o.team == null ? "Skipped" : `${ours ? "+" : ""}${o.points} for ${snap.teams[o.team].name}`}>
+        <Big celebrate={ours} context={o.team == null ? "Round over" : ours ? "Your team scored!" : "Round over"} title={o.team == null ? "Skipped" : `${ours ? "+" : ""}${o.points} for ${snap.teams[o.team].name}`}>
           <p className="muted">Watch the board for the rest of the answers.</p>
         </Big>
       );
     }
     case "gameOver": {
       const won = snap.winner === myTeam;
-      return <Big eyebrow={won ? "Victory!" : "Great game!"} title={won ? "Your team wins! 🎉" : `${snap.teams[snap.winner ?? 0].name} wins`}><p className="muted">{won ? "Two of you are headed to the bonus round…" : "Stick around for the bonus round!"}</p></Big>;
+      return <Big celebrate={won} context={won ? "Victory!" : "Great game!"} title={won ? "Your team wins!" : `${snap.teams[snap.winner ?? 0].name} wins`}><p className="muted">{won ? "Two of you are headed to the bonus round…" : "Stick around for the bonus round!"}</p></Big>;
     }
     case "fmIntro": {
       const fm = snap.fm!;
       const idx = fm.players.indexOf(me.id);
       if (fm.solo && idx >= 0) {
-        return <Big eyebrow="Bonus Round" title="You're playing both turns!"><p className="muted">20 seconds for five questions, then 25 more to answer them again without repeating yourself. Score {fm.target} points to win!</p></Big>;
+        return <Big context="Bonus Round" title="You're playing both turns!"><p className="muted">20 seconds for five questions, then 25 more to answer them again without repeating yourself. Score {fm.target} points to win!</p></Big>;
       }
-      return <Big eyebrow="Bonus Round" title={idx >= 0 ? `You're player ${idx + 1}!` : "Bonus round!"}><p className="muted">{idx === 1 ? "Don't look at the big screen while player 1 answers!" : idx === 0 ? "Answer 5 questions fast. You'll have 20 seconds." : "Cheer them on!"}</p></Big>;
+      return <Big context="Bonus Round" title={idx >= 0 ? `You're player ${idx + 1}!` : "Bonus round!"}><p className="muted">{idx === 1 ? "Don't look at the big screen while player 1 answers!" : idx === 0 ? "Answer 5 questions fast. You'll have 20 seconds." : "Cheer them on!"}</p></Big>;
     }
     case "fmPlay": {
       const fm = snap.fm!;
       if (fm.players[fm.turn] === me.id) return <FastMoneyPad snap={snap} progress={fmProgress} />;
       const waiting = fm.players[1] === me.id && fm.turn === 0;
-      return <Big eyebrow="Bonus Round" title={waiting ? "Look away from the screen! 🙈" : `${name(snap, fm.players[fm.turn])} is sprinting!`}><TimerRing timer={snap.timer} size={64} offsetMs={3000} /></Big>;
+      return <Big context="Bonus Round" title={waiting ? "Look away from the screen!" : `${name(snap, fm.players[fm.turn])} is sprinting!`}><TimerRing timer={snap.timer} size={64} offsetMs={3000} /></Big>;
     }
     case "fmReveal":
-      return <Big eyebrow="Bonus Round" title={`${snap.fm!.total} points so far`}><p className="muted">Eyes on the big screen!</p></Big>;
+      return <Big context="Bonus Round" title={`${snap.fm!.total} points so far`}><p className="muted">Eyes on the big screen!</p></Big>;
     case "fmEnd":
-      return <Big eyebrow="Bonus Round" title={snap.fm!.won ? "WINNERS! 🎉" : "So close!"}><p className="muted">{snap.fm!.total} points. Thanks for playing!</p></Big>;
+      return <Big celebrate={!!snap.fm!.won} context="Bonus Round" title={snap.fm!.won ? "Winners!" : "So close!"}><p className="muted">{snap.fm!.total} points. Thanks for playing!</p></Big>;
   }
 }
 
-function Big({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) {
+function Big({ context, title, children, celebrate }: { context: string; title: string; children?: React.ReactNode; celebrate?: boolean }) {
   return (
-    <div className="big">
-      <span className="eyebrow">{eyebrow}</span>
+    <Marquee className={`status-card cue ${celebrate ? "celebrate" : "dim"}`} live={celebrate}>
       <h2>{title}</h2>
+      <p className="phone-context">{context}</p>
       {children}
-    </div>
+    </Marquee>
   );
 }
 
@@ -354,7 +359,7 @@ function PhoneLobby({ snap, me, onLeave }: { snap: GameSnapshot; me: PublicPlaye
   const [avatar, setAvatar] = useState(me.avatar);
   if (editing) {
     return (
-      <div className="card">
+      <div className="card cue">
         <AvatarEditor value={avatar} onChange={setAvatar} />
         <button className="btn-primary big" onClick={() => {
           socket.emit("player:update", { avatar });
@@ -368,9 +373,9 @@ function PhoneLobby({ snap, me, onLeave }: { snap: GameSnapshot; me: PublicPlaye
     <div className="phone-lobby">
       <button className="avatar-big" onClick={() => setEditing(true)} aria-label="Edit avatar">
         <Avatar config={me.avatar} size={140} />
-        <span className="edit-hint">Tap to restyle</span>
+        <span className="edit-hint"><Icon name="edit" size="0.95em" /> Tap to restyle</span>
       </button>
-      <h2>You're in!</h2>
+      <h2 className="show-title">You're in!</h2>
       <p className="muted">Pick a team, then wait for the host to start.</p>
       <div className="team-picker">
         {[0, 1].map((t) => (
@@ -395,6 +400,8 @@ function BuzzButton() {
   useEffect(() => vibrate([80, 40, 80]), []);
   return (
     <div className="buzz-wrap">
+      <div className="buzz-ring">
+      {Array.from({ length: 24 }, (_, i) => <span key={i} className="buzz-bulb" style={{ "--a": `${i * 15}deg` } as React.CSSProperties} aria-hidden="true" />)}
       <button
         className={`buzz ${pressed ? "pressed" : ""}`}
         onPointerDown={(e) => {
@@ -405,8 +412,9 @@ function BuzzButton() {
           vibrate(60);
         }}
       >
-        BUZZ!
+        Buzz!
       </button>
+      </div>
       <p className="muted">First to buzz gets to answer</p>
     </div>
   );
@@ -442,8 +450,9 @@ function AnswerBox({ snap, title, showStrikes }: { snap: GameSnapshot; title: st
         <TimerRing timer={snap.timer} size={60} />
         <h2>{title}</h2>
       </div>
-      <p className="answer-q">{snap.round?.question}</p>
       {showStrikes && <StrikeRow count={snap.round?.strikes ?? 0} size={32} />}
+      <Marquee as="section" className="answer-card cue" live>
+      <p className="answer-q">{snap.round?.question}</p>
       <input
         ref={inputRef}
         className="answer-input"
@@ -458,7 +467,8 @@ function AnswerBox({ snap, title, showStrikes }: { snap: GameSnapshot; title: st
         disabled={sent}
         aria-label="Your answer"
       />
-      <button className="btn-primary big" type="submit" disabled={!text.trim() || sent}>{sent ? "Sent! 🤞" : "Lock it in"}</button>
+      <button className="btn-primary big" type="submit" disabled={!text.trim() || sent}>{sent ? "Sent! Fingers crossed…" : "Lock it in"}</button>
+      </Marquee>
     </form>
   );
 }
@@ -482,7 +492,7 @@ function FastMoneyPad({ snap, progress }: { snap: GameSnapshot; progress: FmProg
   if (ready) {
     const s = Math.ceil(((progress?.readyUntil ?? 0) - serverNow()) / 1000);
     const again = snap.fm?.solo && snap.fm.turn === 1;
-    return <Big eyebrow={again ? "Bonus Round · 2nd turn" : "Bonus Round"} title={s > 0 ? `${s}…` : "GO!"}><p className="muted">{again ? "Same questions. Don't repeat your first answers! " : "Answer fast. "}Tap “Pass” to come back to one later.</p></Big>;
+    return <Big celebrate context={again ? "Bonus Round · 2nd turn" : "Bonus Round"} title={s > 0 ? `${s}…` : "Go!"}><p className="muted">{again ? "Same questions. Don't repeat your first answers! " : "Answer fast. "}Tap “Pass” to come back to one later.</p></Big>;
   }
   return (
     <form className="answer fm-pad" onSubmit={submit}>
@@ -494,7 +504,8 @@ function FastMoneyPad({ snap, progress }: { snap: GameSnapshot; progress: FmProg
           ))}
         </div>
       </div>
-      <span className="eyebrow">Question {fm.cursor + 1} of {fm.prompts.length}</span>
+      <Marquee as="section" className="answer-card cue" live>
+      <span className="phone-context fm-count">Question {fm.cursor + 1} of {fm.prompts.length}</span>
       <p className="answer-q big-q">{fm.prompts[fm.cursor]}</p>
       <input
         ref={inputRef}
@@ -511,8 +522,9 @@ function FastMoneyPad({ snap, progress }: { snap: GameSnapshot; progress: FmProg
       />
       <div className="fm-actions">
         <button type="button" className="btn-ghost big" onClick={() => socket.emit("player:fmPass")}>Pass</button>
-        <button className="btn-primary big" type="submit" disabled={!text.trim()}>Next ›</button>
+        <button className="btn-primary big" type="submit" disabled={!text.trim()}>Next <Icon name="next" /></button>
       </div>
+      </Marquee>
     </form>
   );
 }

@@ -9,3 +9,9 @@ client/public/audio/candidates/
 
 # unused art kept for reference (3D avatars replaced by DiceBear)
 _archive/
+
+# design-review captures and decision-page state (local only)
+.impeccable/review/
+.impeccable/questions/
+.impeccable/*.local.json
+.impeccable/hook.cache.json
