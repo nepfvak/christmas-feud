@@ -34,6 +34,11 @@ describe("matchAnswer on real survey data", () => {
     ["xmas-movie", "die hard", "Die Hard"],
     ["xmas-movie", "christmas", null],
     ["xmas-movie", "banana", null],
+    // short words must not fuzz into each other ("sock" ~ "seek" ~ "rock")
+    ["party-game", "socks", null],
+    ["party-game", "hide and seek", "Hide and Seek"],
+    ["cozy-room", "socks", null],
+    ["resolution", "rock", null],
     ["radio-song", "jingle bell rock", "Jingle Bell Rock"],
     ["radio-song", "all i want for christmas", "All I Want for Christmas Is You"],
     ["radio-song", "mariah carey", "All I Want for Christmas Is You"],

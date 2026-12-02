@@ -101,12 +101,23 @@ function similarity(a: string, b: string): number {
   return Math.max(rawSim(a, b), rawSim(phon(a), phon(b)));
 }
 
+/** true when b is a with exactly two neighbouring letters swapped ("hulu" / "huul") */
+function isAdjacentSwap(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  const diff: number[] = [];
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff.push(i);
+  return diff.length === 2 && diff[1] === diff[0] + 1 && a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]];
+}
+
 function tokenEq(a: string, b: string): boolean {
   if (a === b || phon(a) === phon(b)) return true;
   const len = Math.min(a.length, b.length);
-  if (len < 4) return false;
-  const d = Math.min(levenshtein(a, b), levenshtein(phon(a), phon(b)));
-  return len >= 8 ? d <= 2 : d <= 1;
+  // 4-letter words are too close to each other to forgive typos ("sock"/"rock"/"seek"), and on
+  // the phonetic key "sock" and "seek" were one letter apart, which let "socks" score as Hide and Seek.
+  if (len < 5) return len === 4 && isAdjacentSwap(a, b); // still forgive "sokc", "huul"
+  // Long words get the phonetic key too ("snickerdoodel"); mid-length words forgive one real typo.
+  if (len >= 8) return Math.min(levenshtein(a, b), levenshtein(phon(a), phon(b))) <= 2;
+  return levenshtein(a, b) <= 1;
 }
 
 const distinctive = (toks: string[]) => toks.filter((t) => !GENERIC.has(t));
