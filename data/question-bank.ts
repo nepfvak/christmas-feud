@@ -260,7 +260,7 @@ export const QUESTION_BANK: QuestionInput[] = [
     short: "A holiday plant",
     candidates: [
       c("Christmas Tree", "Christmas tree", ["tree", "pine tree"]),
-      c("Poinsettia", "Poinsettia", ["pointsettia", "poinsetta"]),
+      c("Poinsettia", "Poinsettia", ["pointsettia", "poinsetta", "red flower"]),
       c("Mistletoe", "Mistletoe"),
       c("Holly", "Ilex aquifolium", ["holly", "english holly", "ilex"]),
       c("Wreath", "Wreath", ["wreaths"]),
@@ -415,7 +415,7 @@ export const QUESTION_BANK: QuestionInput[] = [
     short: "A New Year's Eve thing",
     candidates: [
       c("Fireworks", "Fireworks", ["firework"]),
-      c("Ball Drop", "Times Square Ball", ["times square", "ball drop", "the ball"], "times square"),
+      c("Ball Drop", "Times Square Ball", ["times square", "ball drop", "the ball"], "times square", "New York"),
       c("Countdown", "Countdown", ["counting down", "midnight"]),
       c("Resolutions", "New Year's resolution", ["resolution", "new years resolution"]),
       c("Party", "Party", ["parties"]),
