@@ -148,7 +148,7 @@ describe("Room engine", () => {
     expect(room.phase).toBe("fmEnd");
     const expected = fmQ.reduce((s: number, q: any) => s + q.answers[0].points + q.answers[1].points, 0);
     expect(room.fm!.total).toBe(expected);
-    expect(room.fm!.won).toBe(expected >= 200);
+    expect(room.fm!.won).toBe(expected >= RULES.fmTarget);
   });
 
   it("skips a player whose phone disconnects, after a grace period, without a strike", () => {
@@ -169,7 +169,7 @@ describe("Room engine", () => {
     expect(room.round!.strikes).toBe(0);
   });
 
-  it("1 vs 1: the lone winner plays both bonus-round turns (20s then 25s, no repeats, 200 to win)", () => {
+  it("1 vs 1: the lone winner plays both bonus-round turns (20s then 25s, no repeats, 150 to win)", () => {
     const { room, ids } = setup(1);
     room.targetScore = 9999;
     room.host({ type: "start" });

@@ -569,7 +569,7 @@ function GameOver({ snap }: { snap: GameSnapshot }) {
         <div className="winner-avatars">
           {members.map((p) => <PlayerChip key={p.id} p={p} size={72} />)}
         </div>
-        <p className="bonus-note">Up next: the <b>Bonus Round</b>! {members.length < 2 ? `${members[0]?.name ?? "Their player"} takes` : `Two players from ${snap.teams[w].name} take`} on the Snowball Sprint: five quick survey questions, 200 points to win.</p>
+        <p className="bonus-note">Up next: the <b>Bonus Round</b>! {members.length < 2 ? `${members[0]?.name ?? "Their player"} takes` : `Two players from ${snap.teams[w].name} take`} on the Snowball Sprint: five quick survey questions, 150 points to win.</p>
       </Marquee>
     </div>
   );

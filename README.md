@@ -93,7 +93,7 @@ The rules follow the classic TV survey format, re-themed for the holidays:
    First team to the target score (300 by default) wins. If nobody gets there, a **Sudden Death** round decides it: only the #1 answer counts, triple value.
 6. **Snowball Sprint** (bonus round). Two players from the winning team answer 5 rapid-fire questions:
    20 seconds for player 1, 25 seconds for player 2 (who must look away and **can't repeat** player 1's answers).
-   **200 combined points wins.**
+   **150 combined points wins.**
 
 ### Host controls
 - **Space / Enter**: advance (reveal remaining answers, next round…)

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T14:57:48.086Z",
+  "generatedAt": "2026-12-02T17:57:32.328Z",
   "method": {
     "source": "Wikimedia Pageviews (holiday spike) + Datamuse word frequency (commonness) + Wikidata aliases",
     "window": "December 2023-2025 vs. each year's typical month (median Feb-Oct)",
@@ -2215,6 +2215,7 @@
             "Poinsettia",
             "pointsettia",
             "poinsetta",
+            "red flower",
             "Euphorbia pulcherrima",
             "Christmas star",
             "poinsettia"
@@ -3916,6 +3917,7 @@
             "times square",
             "ball drop",
             "the ball",
+            "new york",
             "Times Square Ball"
           ],
           "articles": [

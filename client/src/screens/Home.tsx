@@ -79,7 +79,7 @@ export function Home() {
               <li><b>Face-off:</b> buzz in first and name the most popular answer.</li>
               <li><b>Play or pass:</b> your team takes turns until the board is clear.</li>
               <li><b>Three lumps of coal</b> and the other team can steal it all.</li>
-              <li><b>Bonus round:</b> the winning team sends two players to the Snowball Sprint. Five quick survey questions, 200 points wins.</li>
+              <li><b>Bonus round:</b> the winning team sends two players to the Snowball Sprint. Five quick survey questions, 150 points wins.</li>
             </ul>
           </Marquee>
         </div>

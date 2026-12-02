@@ -12,7 +12,7 @@ web
 - **Audience:** the rest of the class watching the TV/smartboard from their seats, 5 to 30 feet away.
 
 ## Product Purpose
-Holiday Feud! is a browser Family Feud-style holiday survey game show. Two teams, a face-off buzz, play or pass, three strikes and a steal, then a Fast Money-style bonus round called the Snowball Sprint (two players from the winning team, 20s and 25s, 200 points to win). Success: a class plays a full game with zero setup friction and everyone in the room can follow the board.
+Holiday Feud! is a browser Family Feud-style holiday survey game show. Two teams, a face-off buzz, play or pass, three strikes and a steal, then a Fast Money-style bonus round called the Snowball Sprint (two players from the winning team, 20s and 25s, 150 points to win). Success: a class plays a full game with zero setup friction and everyone in the room can follow the board.
 
 ## Positioning
 Survey points come from real data (Wikimedia December pageview spikes blended with word frequency and a curated order), not made up, and everything runs free in a browser with phones as buzzers.

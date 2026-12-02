@@ -29,7 +29,7 @@ export const RULES = {
   ],
   suddenDeath: { multiplier: 3, size: 1 },
   targetScore: 300,
-  fmTarget: 200,
+  fmTarget: 150,
   fmQuestions: 5,
   ms: {
     roundIntro: 3200,
@@ -90,7 +90,7 @@ interface FmEntry {
 }
 interface FastMoney {
   team: TeamId;
-  /** only one player on the winning team: they take both bonus turns themselves (same rules, still 200 to win) */
+  /** only one player on the winning team: they take both bonus turns themselves (same rules, still 150 to win) */
   solo: boolean;
   players: [string, string];
   turn: 0 | 1;

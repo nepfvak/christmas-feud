@@ -415,7 +415,7 @@ export const QUESTION_BANK: QuestionInput[] = [
     short: "A New Year's Eve thing",
     candidates: [
       c("Fireworks", "Fireworks", ["firework"]),
-      c("Ball Drop", "Times Square Ball", ["times square", "ball drop", "the ball"], "times square", "New York"),
+      c("Ball Drop", "Times Square Ball", ["times square", "ball drop", "the ball", "new york"], "times square"),
       c("Countdown", "Countdown", ["counting down", "midnight"]),
       c("Resolutions", "New Year's resolution", ["resolution", "new years resolution"]),
       c("Party", "Party", ["parties"]),
