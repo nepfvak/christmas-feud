@@ -83,7 +83,7 @@ export function Home() {
             </ul>
           </Marquee>
         </div>
-        <p className="data-credit">Every answer is scored from real public data: how common it is in everyday English, and how much it spikes at the holidays.</p>
+        <p className="data-credit">Answers are ranked by what people say most, and point values come from real public data: how common each answer is in everyday English, and how much it spikes at the holidays.</p>
       </main>
     </div>
   );

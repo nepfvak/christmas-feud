@@ -38,10 +38,10 @@ const TOP_K = 8;
 const TOP_SHARE = 92;
 /**
  * Raw web data alone makes odd boards for everyday questions ("Water" topping what kids
- * leave out for Santa because the Water article is huge). Each question lists its
- * candidates in the order a typical US student would say them, and that curated order
- * is blended 50/50 (in log space) with the public data: big real-world gaps still win,
- * but traffic quirks can't put a weird answer on top.
+ * leave out for Santa, "Pizza" as a cold-day food, because those articles are huge). Each
+ * question lists its candidates in the order a typical US student would say them, and that
+ * order IS the board order. The public data, blended 50/50 (in log space) with the curated
+ * position, only sets the point spacing between ranks.
  */
 const PRIOR_WEIGHT = Number(process.env.PRIOR_WEIGHT ?? 0.5);
 /** how fast the curated prior falls off down the list (1st = 1, 2nd = 0.82, 3rd = 0.67 ...) */
@@ -251,8 +251,10 @@ const questions = QUESTION_BANK.map((q) => {
   const maxData = Math.max(...scored.map(blend)) || 1;
   const score = (x: (typeof scored)[number]) =>
     Math.exp((1 - PRIOR_WEIGHT) * Math.log(Math.max(blend(x), 1e-9) / maxData) + PRIOR_WEIGHT * x.order * Math.log(PRIOR_DECAY));
-  scored.sort((a, b) => score(b) - score(a));
-  const weights = scored.map((s) => Math.pow(score(s), SURVEY_ALPHA));
+  // The curated list decides the ORDER (what students actually say first), so a web-traffic
+  // quirk can never push "Pizza" above "Soup". The data decides the SPACING: the sorted
+  // weights set how far #1 leads #2 and how flat the tail is.
+  const weights = scored.map((s) => Math.pow(score(s), SURVEY_ALPHA)).sort((a, b) => b - a);
   // Like a real 100-person survey: the top answers take most of the responses and a
   // long tail of "other" answers shares the rest.
   const headW = weights.slice(0, TOP_K).reduce((a, b) => a + b, 0) || 1;
@@ -276,7 +278,7 @@ const out = {
     topShare: `top ${TOP_K} answers share ${TOP_SHARE} of 100 responses`,
     holidayWeight: HOLIDAY_WEIGHT,
     curatedPriorWeight: PRIOR_WEIGHT,
-    note: "Points = share of a 100-person 'survey' from commonness in everyday English x the December spike in Wikipedia lookups (common AND seasonal), blended 50/50 with a curated most-said-first order so web-traffic quirks can't top a board.",
+    note: "Answer order = a curated most-said-first list (what a typical US student would say). Point spacing = share of a 100-person 'survey' from commonness in everyday English x the December spike in Wikipedia lookups, blended 50/50 with that order.",
   },
   questions,
 };
