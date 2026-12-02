@@ -152,7 +152,7 @@ function useHostSounds(snap: GameSnapshot | null, voice: boolean) {
         lastTick.current = s;
         playSfx("tick");
       }
-    }, 200);
+    }, 150);
     return () => clearInterval(t);
   }, [snap?.timer?.endsAt]); // eslint-disable-line react-hooks/exhaustive-deps
 }
